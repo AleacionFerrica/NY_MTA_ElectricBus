@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_adbf97d6dc34a85dfec6ca818de97bce {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_adbf97d6dc34a85dfec6ca818de97bce" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_adbf97d6dc34a85dfec6ca818de97bce = L.map(
+                "map_adbf97d6dc34a85dfec6ca818de97bce",
+                {
+                    center: [40.761247, -73.963718],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_adbf97d6dc34a85dfec6ca818de97bce);
+
+            
+
+        
+    
+            var tile_layer_9861c610ee022ef4e3ab930a45905ed4 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9861c610ee022ef4e3ab930a45905ed4.addTo(map_adbf97d6dc34a85dfec6ca818de97bce);
+        
+    
+            var tile_layer_8f15daacb9a265667b798dda83dfee9b = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_8f15daacb9a265667b798dda83dfee9b.addTo(map_adbf97d6dc34a85dfec6ca818de97bce);
+        
+    
+            var tile_layer_35d8af73de5968ad20d71024f898d6e1 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_35d8af73de5968ad20d71024f898d6e1.addTo(map_adbf97d6dc34a85dfec6ca818de97bce);
+        
+    
+            var feature_group_40ef55d9c87c0e22587d592d7f8b3e53 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_8498f0c8a70cf3a892950d0206a397b7 = L.polyline(
+                [[40.761196, -73.963752], [40.761246, -73.96388], [40.761107, -73.963976], [40.760964, -73.964075], [40.760865, -73.96406], [40.760823, -73.964048], [40.760795, -73.964034], [40.760773, -73.964012], [40.760755, -73.963982], [40.760706, -73.963793], [40.76069, -73.963594], [40.760661, -73.963369], [40.76064, -73.963265], [40.7606, -73.963137], [40.76052, -73.962956], [40.760429, -73.962742], [40.760399, -73.962678], [40.760342, -73.962545], [40.760107, -73.962051], [40.760035, -73.961907], [40.760005, -73.961834], [40.759978, -73.961777], [40.75996, -73.961744], [40.759788, -73.96144], [40.759489, -73.960719], [40.759416, -73.960569], [40.758966, -73.959512], [40.758679, -73.958811], [40.758644, -73.958736], [40.758589, -73.958618], [40.758532, -73.95849], [40.75851, -73.958429], [40.758135, -73.957594], [40.758015, -73.957313], [40.757629, -73.956451], [40.757217, -73.955559], [40.75715, -73.955404], [40.756408, -73.953608], [40.756395, -73.953571], [40.756376, -73.953529], [40.7563, -73.95336], [40.755244, -73.950825], [40.754465, -73.949148], [40.754103, -73.948343], [40.753741, -73.947513], [40.75333, -73.946598], [40.753109, -73.946086], [40.753082, -73.946036], [40.753009, -73.945861], [40.752985, -73.94581], [40.752959, -73.945742], [40.752692, -73.945091], [40.752664, -73.945027], [40.752602, -73.944893], [40.752555, -73.944797], [40.752255, -73.94412], [40.751773, -73.942989], [40.751612, -73.942626], [40.751576, -73.942545], [40.751493, -73.942337], [40.751416, -73.942143], [40.751268, -73.941782], [40.751083, -73.941369], [40.750685, -73.940498], [40.750546, -73.940369], [40.750502, -73.940309], [40.750299, -73.939993], [40.75022, -73.939795], [40.750072, -73.93945], [40.749876, -73.938992], [40.749774, -73.938776], [40.749774, -73.938776], [40.74946, -73.93811], [40.749352, -73.93798], [40.749116, -73.937788], [40.748849, -73.937616], [40.748918, -73.937445], [40.748334, -73.936831], [40.748302, -73.936798], [40.748263, -73.936759], [40.747521, -73.936009], [40.747423, -73.935914], [40.747393, -73.935884], [40.74729, -73.935784], [40.747266, -73.935762], [40.747189, -73.935678], [40.746978, -73.935473], [40.746952, -73.935448], [40.746783, -73.935283], [40.746752, -73.935253], [40.746687, -73.935187], [40.746628, -73.935129], [40.746466, -73.93497], [40.746391, -73.934896], [40.746314, -73.934807], [40.746047, -73.934528], [40.745974, -73.934452], [40.745974, -73.934452], [40.745091, -73.933538], [40.745013, -73.933434], [40.744943, -73.933355], [40.744832, -73.933179], [40.744735, -73.932976], [40.744723, -73.93293], [40.744684, -73.932797], [40.744643, -73.93265], [40.74454, -73.931714], [40.744434, -73.930789], [40.744317, -73.929863], [40.744297, -73.92967], [40.744297, -73.92967], [40.744221, -73.928929], [40.74411, -73.928009], [40.743991, -73.927077], [40.743936, -73.926535], [40.743936, -73.926535], [40.7439, -73.926193], [40.743784, -73.925222], [40.743743, -73.924828], [40.743679, -73.92429], [40.743586, -73.923366], [40.743572, -73.923241], [40.743572, -73.923241], [40.743483, -73.922428], [40.743381, -73.921672], [40.743361, -73.921514], [40.743312, -73.920986], [40.743266, -73.920588], [40.743175, -73.919796], [40.743159, -73.919648], [40.743057, -73.918757], [40.743037, -73.9186], [40.743037, -73.9186], [40.742944, -73.917904], [40.742929, -73.917794], [40.742846, -73.917079], [40.742819, -73.916887], [40.742697, -73.915955], [40.742586, -73.915035], [40.742486, -73.914173], [40.742445, -73.913813], [40.742341, -73.912991], [40.742311, -73.912714], [40.742311, -73.912714], [40.742298, -73.912603], [40.742222, -73.911987], [40.742111, -73.911088], [40.742012, -73.910252], [40.74192, -73.90945], [40.741901, -73.90929], [40.741795, -73.908374], [40.741698, -73.907557], [40.741674, -73.907345], [40.741674, -73.907345], [40.741563, -73.906368], [40.741467, -73.905504], [40.741365, -73.904619], [40.741344, -73.904424], [40.741344, -73.904424], [40.741266, -73.903726], [40.741182, -73.90306], [40.741147, -73.902779], [40.741133, -73.902666], [40.74112, -73.902561], [40.741097, -73.902382], [40.741097, -73.902382], [40.741085, -73.902289], [40.741046, -73.901997], [40.741004, -73.90166], [40.740894, -73.900624], [40.740796, -73.899799], [40.740796, -73.899799], [40.740776, -73.899634], [40.740755, -73.8995], [40.740721, -73.899273], [40.740702, -73.899151], [40.740679, -73.898986], [40.740665, -73.898903], [40.740623, -73.89866], [40.740608, -73.898574], [40.740452, -73.897736], [40.740385, -73.897436], [40.740333, -73.897137], [40.740322, -73.897071], [40.740307, -73.89698], [40.740294, -73.896897], [40.740282, -73.896832], [40.740265, -73.896745], [40.740125, -73.895964], [40.740125, -73.895964], [40.740107, -73.895858], [40.739813, -73.894238], [40.739424, -73.892233], [40.739388, -73.892044], [40.739388, -73.892044], [40.739182, -73.890979], [40.739116, -73.89063], [40.739058, -73.890322], [40.738997, -73.889996], [40.738956, -73.889785], [40.738773, -73.88885], [40.738709, -73.888508], [40.738697, -73.88844], [40.738652, -73.888236], [40.738483, -73.887327], [40.738306, -73.886404], [40.738273, -73.886228], [40.738273, -73.886228], [40.738192, -73.88579], [40.738141, -73.885496], [40.738028, -73.88492], [40.737742, -73.883387], [40.737685, -73.883084], [40.737639, -73.882833], [40.737604, -73.882644], [40.737604, -73.882644], [40.737571, -73.882464], [40.737535, -73.882257], [40.737408, -73.881602], [40.73727, -73.880877], [40.737209, -73.880551], [40.737164, -73.880352], [40.737131, -73.880179], [40.737131, -73.880179], [40.736988, -73.879427], [40.736947, -73.87923], [40.736785, -73.878443], [40.736753, -73.87829], [40.73666, -73.877961], [40.736614, -73.87783], [40.736548, -73.877669], [40.736548, -73.877669], [40.736528, -73.87762], [40.736428, -73.87745], [40.736073, -73.876945], [40.735534, -73.87619], [40.735449, -73.876077], [40.735449, -73.876077], [40.735217, -73.87577], [40.735066, -73.875528], [40.734876, -73.875195], [40.734723, -73.874918], [40.734658, -73.874765], [40.734437, -73.874212], [40.734344, -73.873936], [40.734298, -73.873793], [40.73424, -73.873629], [40.733727, -73.871858], [40.73343, -73.870825], [40.73343, -73.870825], [40.73336, -73.870581], [40.733325, -73.870475], [40.7333, -73.870362], [40.733181, -73.869959], [40.732988, -73.869317], [40.732876, -73.869032], [40.732744, -73.868727], [40.732691, -73.868615], [40.732659, -73.868545], [40.732572, -73.868374], [40.73252, -73.868257], [40.732461, -73.868144], [40.732461, -73.868144], [40.732353, -73.867935], [40.732202, -73.86764], [40.731993, -73.867252], [40.731957, -73.86719], [40.731691, -73.86678], [40.731389, -73.86631], [40.73125, -73.866003], [40.731001, -73.86529], [40.730779, -73.864702], [40.730709, -73.864517], [40.730709, -73.864517], [40.730648, -73.864358], [40.730362, -73.863546], [40.730169, -73.862988], [40.729986, -73.862433], [40.729884, -73.862163], [40.729884, -73.862163], [40.729824, -73.862004], [40.72964, -73.861509], [40.729355, -73.860755], [40.729204, -73.860357], [40.728705, -73.858999], [40.728603, -73.858705], [40.728458, -73.858295], [40.728458, -73.858295], [40.728423, -73.858197], [40.728298, -73.857845], [40.728071, -73.857231], [40.727641, -73.856054], [40.727121, -73.854608], [40.726869, -73.853891], [40.726778, -73.853678], [40.726778, -73.853678], [40.726761, -73.853638], [40.726461, -73.852812], [40.726344, -73.852541], [40.726219, -73.852279], [40.726068, -73.851994], [40.725948, -73.851796], [40.725851, -73.851653], [40.725731, -73.851473], [40.725511, -73.851187], [40.725123, -73.85077], [40.724654, -73.850349], [40.724338, -73.850035], [40.724233, -73.849919], [40.724233, -73.849919], [40.723969, -73.849625], [40.72381, -73.849409], [40.723772, -73.849353], [40.723695, -73.849235], [40.723511, -73.848965], [40.723415, -73.848798], [40.72326, -73.848502], [40.723135, -73.848247], [40.722899, -73.847714], [40.722805, -73.847495], [40.722805, -73.847495], [40.722418, -73.84659], [40.722394, -73.846541], [40.721777, -73.845139], [40.72169, -73.84493], [40.721318, -73.844077], [40.721218, -73.843847], [40.721218, -73.843847], [40.720845, -73.842997], [40.720726, -73.842722], [40.720379, -73.841976], [40.720225, -73.841645], [40.719917, -73.840963], [40.719667, -73.84041], [40.719432, -73.839882], [40.719344, -73.839682], [40.719344, -73.839682], [40.718965, -73.838827], [40.718522, -73.837795], [40.718445, -73.837632], [40.718087, -73.836875], [40.717943, -73.836579], [40.717925, -73.836548], [40.717617, -73.836009], [40.717522, -73.835851], [40.717522, -73.835851], [40.717301, -73.835481], [40.717093, -73.835162], [40.716796, -73.834755], [40.71653, -73.834409], [40.716414, -73.834246], [40.716261, -73.834042], [40.716035, -73.833737], [40.715921, -73.833579], [40.715921, -73.833579], [40.715841, -73.833467], [40.715654, -73.833226], [40.715012, -73.832398], [40.714592, -73.831847], [40.71448, -73.83168], [40.71448, -73.83168], [40.71447, -73.831665], [40.71439, -73.831492], [40.714354, -73.831407], [40.714314, -73.831332], [40.714273, -73.831246], [40.714225, -73.831136], [40.714186, -73.83104], [40.713993, -73.830514], [40.71396, -73.83043], [40.713928, -73.830326], [40.713888, -73.830134], [40.713795, -73.82992], [40.7137, -73.829702], [40.7137, -73.829702], [40.713507, -73.829259], [40.712811, -73.827591], [40.712643, -73.827184], [40.712385, -73.826569], [40.711977, -73.825587], [40.71191, -73.825425], [40.71191, -73.825425], [40.71142, -73.824246], [40.710636, -73.822344], [40.710579, -73.822238], [40.710372, -73.821718], [40.710202, -73.821294], [40.710124, -73.821114], [40.710041, -73.820961], [40.709973, -73.820807], [40.709903, -73.820662], [40.709767, -73.820382], [40.70972, -73.820287], [40.709632, -73.820102], [40.709507, -73.819875], [40.70946, -73.819788], [40.709347, -73.819598], [40.709246, -73.819435], [40.709162, -73.819287], [40.709066, -73.819142], [40.708936, -73.818945], [40.708936, -73.818945], [40.70884, -73.818801], [40.708719, -73.818653], [40.708664, -73.818584], [40.708177, -73.818126], [40.707781, -73.817824], [40.707624, -73.817717], [40.706996, -73.817267], [40.706347, -73.816845], [40.706193, -73.816734], [40.706193, -73.816734], [40.705615, -73.816318], [40.704247, -73.815417], [40.704141, -73.815363], [40.703918, -73.815233], [40.703893, -73.815175], [40.703847, -73.815086], [40.703818, -73.815073], [40.703754, -73.815035], [40.702756, -73.8144], [40.702736, -73.814389], [40.702736, -73.814389], [40.702565, -73.814294], [40.702571, -73.813992], [40.702566, -73.813511], [40.702555, -73.813265], [40.702528, -73.812972], [40.70251, -73.812758], [40.702471, -73.812466], [40.702358, -73.811889], [40.702298, -73.81153], [40.702193, -73.810907], [40.702193, -73.810907], [40.702175, -73.810801], [40.702069, -73.81017], [40.702043, -73.810043], [40.70199, -73.809687], [40.701873, -73.808967], [40.701848, -73.808812], [40.701828, -73.808665], [40.701812, -73.80851], [40.701786, -73.807939], [40.701703, -73.807948], [40.701554, -73.807946], [40.701307, -73.807902], [40.701307, -73.807902], [40.701218, -73.807886], [40.700701, -73.807764], [40.700619, -73.807732], [40.700189, -73.807525], [40.700099, -73.807481], [40.700017, -73.807442], [40.699991, -73.807429], [40.699914, -73.807394], [40.699871, -73.807373], [40.699773, -73.807328], [40.69967, -73.807279], [40.699628, -73.807259], [40.699595, -73.807241], [40.699539, -73.807209], [40.699349, -73.807109], [40.699028, -73.806927], [40.698846, -73.806787], [40.69843, -73.806493], [40.698046, -73.806221], [40.697381, -73.805785], [40.697381, -73.805785], [40.697307, -73.805737], [40.697026, -73.80553], [40.696847, -73.805367], [40.696742, -73.805253], [40.696665, -73.805161], [40.696244, -73.804538], [40.696211, -73.804489], [40.696178, -73.804441], [40.69608, -73.804297], [40.69608, -73.804297], [40.695675, -73.803701], [40.695126, -73.802907], [40.694582, -73.802119], [40.694502, -73.802002], [40.694502, -73.802002], [40.694098, -73.801405], [40.69403, -73.801262], [40.693939, -73.800968], [40.693859, -73.800682], [40.693792, -73.800525], [40.693643, -73.800205], [40.693489, -73.799916], [40.693377, -73.799743], [40.693084, -73.79943], [40.692888, -73.799218], [40.692999, -73.799046], [40.692999, -73.799046], [40.693722, -73.79792], [40.69391, -73.797581], [40.694107, -73.797139], [40.694448, -73.796323], [40.694798, -73.795512], [40.694082, -73.794993], [40.693389, -73.794476]],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3186cc", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(feature_group_40ef55d9c87c0e22587d592d7f8b3e53);
+        
+    
+            poly_line_8498f0c8a70cf3a892950d0206a397b7.bindTooltip(
+                `<div>
+                     Route Q60
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_40ef55d9c87c0e22587d592d7f8b3e53.addTo(map_adbf97d6dc34a85dfec6ca818de97bce);
+        
+    
+            var feature_group_b03054e78416dc65056f238061cdb720 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_2524808ff4a1905d9bb7be0e9a796bea = L.marker(
+                [40.761247, -73.963718],
+                {
+}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+            var icon_f750f89618d1646240180c0922cb38b0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "play",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dc3510d24d522e58254600876abe8dc0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_28a4f328412a657e54ece6fe13d024ce = $(`<div id="html_28a4f328412a657e54ece6fe13d024ce" style="width: 100.0%; height: 100.0%;"><b>START: E 60 ST/2 AV</b><br>Stop ID: 450338</div>`)[0];
+                popup_dc3510d24d522e58254600876abe8dc0.setContent(html_28a4f328412a657e54ece6fe13d024ce);
+            
+        
+
+        marker_2524808ff4a1905d9bb7be0e9a796bea.bindPopup(popup_dc3510d24d522e58254600876abe8dc0)
+        ;
+
+        
+    
+    
+            marker_2524808ff4a1905d9bb7be0e9a796bea.bindTooltip(
+                `<div>
+                     Route Origin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2524808ff4a1905d9bb7be0e9a796bea.setIcon(icon_f750f89618d1646240180c0922cb38b0);
+            
+    
+            var circle_marker_e369f87a3ef8ae100b5d4fdd8251857a = L.circleMarker(
+                [40.749724, -73.938817],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_96651ab76d185902e058a9faa75aea3c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ab9fd15aea720a6338799323b711263 = $(`<div id="html_8ab9fd15aea720a6338799323b711263" style="width: 100.0%; height: 100.0%;"><b>Stop #2: QUEENS PLAZA SOUTH/28 ST</b><br>Stop ID: 505158</div>`)[0];
+                popup_96651ab76d185902e058a9faa75aea3c.setContent(html_8ab9fd15aea720a6338799323b711263);
+            
+        
+
+        circle_marker_e369f87a3ef8ae100b5d4fdd8251857a.bindPopup(popup_96651ab76d185902e058a9faa75aea3c)
+        ;
+
+        
+    
+    
+            circle_marker_e369f87a3ef8ae100b5d4fdd8251857a.bindTooltip(
+                `<div>
+                     QUEENS PLAZA SOUTH/28 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d54a8a0c15b06466b9318749898b8281 = L.circleMarker(
+                [40.745932, -73.934522],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_fd26e091a18b3d4ef18a86f16cce0981 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_825ebd17d0517da66def49e74d9f8c75 = $(`<div id="html_825ebd17d0517da66def49e74d9f8c75" style="width: 100.0%; height: 100.0%;"><b>Stop #3: QUEENS BLVD/SKILLMAN AV</b><br>Stop ID: 503293</div>`)[0];
+                popup_fd26e091a18b3d4ef18a86f16cce0981.setContent(html_825ebd17d0517da66def49e74d9f8c75);
+            
+        
+
+        circle_marker_d54a8a0c15b06466b9318749898b8281.bindPopup(popup_fd26e091a18b3d4ef18a86f16cce0981)
+        ;
+
+        
+    
+    
+            circle_marker_d54a8a0c15b06466b9318749898b8281.bindTooltip(
+                `<div>
+                     QUEENS BLVD/SKILLMAN AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59e1719bb0e29df500e9445b7cb2896b = L.circleMarker(
+                [40.744237, -73.92968],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_3bfdf7f83e120d484212ecdfb2783b34 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c013e2ae70507f2a9d92c1140d20ffd1 = $(`<div id="html_c013e2ae70507f2a9d92c1140d20ffd1" style="width: 100.0%; height: 100.0%;"><b>Stop #4: QUEENS BLVD/35 ST</b><br>Stop ID: 503295</div>`)[0];
+                popup_3bfdf7f83e120d484212ecdfb2783b34.setContent(html_c013e2ae70507f2a9d92c1140d20ffd1);
+            
+        
+
+        circle_marker_59e1719bb0e29df500e9445b7cb2896b.bindPopup(popup_3bfdf7f83e120d484212ecdfb2783b34)
+        ;
+
+        
+    
+    
+            circle_marker_59e1719bb0e29df500e9445b7cb2896b.bindTooltip(
+                `<div>
+                     QUEENS BLVD/35 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d8114ef7ca4793be806914148a429b1f = L.circleMarker(
+                [40.74385, -73.92655],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_8637008846c446c396a88295353e6d19 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6d4c4cc66ff11ddf5c5f1b18b443718e = $(`<div id="html_6d4c4cc66ff11ddf5c5f1b18b443718e" style="width: 100.0%; height: 100.0%;"><b>Stop #5: QUEENS BLVD/38 ST</b><br>Stop ID: 503296</div>`)[0];
+                popup_8637008846c446c396a88295353e6d19.setContent(html_6d4c4cc66ff11ddf5c5f1b18b443718e);
+            
+        
+
+        circle_marker_d8114ef7ca4793be806914148a429b1f.bindPopup(popup_8637008846c446c396a88295353e6d19)
+        ;
+
+        
+    
+    
+            circle_marker_d8114ef7ca4793be806914148a429b1f.bindTooltip(
+                `<div>
+                     QUEENS BLVD/38 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0da8a6d8ba90eeed5eae7098b93263f = L.circleMarker(
+                [40.743498, -73.923254],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_97c3681672d365d1d94893b5b8aa678e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1de7284117edf3076a927eab8d01298f = $(`<div id="html_1de7284117edf3076a927eab8d01298f" style="width: 100.0%; height: 100.0%;"><b>Stop #6: QUEENS BLVD/41 ST</b><br>Stop ID: 503298</div>`)[0];
+                popup_97c3681672d365d1d94893b5b8aa678e.setContent(html_1de7284117edf3076a927eab8d01298f);
+            
+        
+
+        circle_marker_a0da8a6d8ba90eeed5eae7098b93263f.bindPopup(popup_97c3681672d365d1d94893b5b8aa678e)
+        ;
+
+        
+    
+    
+            circle_marker_a0da8a6d8ba90eeed5eae7098b93263f.bindTooltip(
+                `<div>
+                     QUEENS BLVD/41 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_881657ae4d2c015b100fe9614a6e4d22 = L.circleMarker(
+                [40.742964, -73.918617],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_1d97b2a325d0ddc60084336a434acbe3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9b8f920ffb23e425c6d6deee00fdf3f6 = $(`<div id="html_9b8f920ffb23e425c6d6deee00fdf3f6" style="width: 100.0%; height: 100.0%;"><b>Stop #7: QUEENS BLVD/46 ST</b><br>Stop ID: 503300</div>`)[0];
+                popup_1d97b2a325d0ddc60084336a434acbe3.setContent(html_9b8f920ffb23e425c6d6deee00fdf3f6);
+            
+        
+
+        circle_marker_881657ae4d2c015b100fe9614a6e4d22.bindPopup(popup_1d97b2a325d0ddc60084336a434acbe3)
+        ;
+
+        
+    
+    
+            circle_marker_881657ae4d2c015b100fe9614a6e4d22.bindTooltip(
+                `<div>
+                     QUEENS BLVD/46 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf687d35bcf2e160c2dfdc0e7badc24d = L.circleMarker(
+                [40.742253, -73.912725],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_592b7c640657f0dcc7020d8c2b9f1794 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_29115516f9283339ef1dfe35ec8dc561 = $(`<div id="html_29115516f9283339ef1dfe35ec8dc561" style="width: 100.0%; height: 100.0%;"><b>Stop #8: QUEENS BLVD/52 ST</b><br>Stop ID: 551618</div>`)[0];
+                popup_592b7c640657f0dcc7020d8c2b9f1794.setContent(html_29115516f9283339ef1dfe35ec8dc561);
+            
+        
+
+        circle_marker_bf687d35bcf2e160c2dfdc0e7badc24d.bindPopup(popup_592b7c640657f0dcc7020d8c2b9f1794)
+        ;
+
+        
+    
+    
+            circle_marker_bf687d35bcf2e160c2dfdc0e7badc24d.bindTooltip(
+                `<div>
+                     QUEENS BLVD/52 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77f991907270c541150ac777a6cdc441 = L.circleMarker(
+                [40.741613, -73.907357],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_1f92b83c309dd3150291ffd0aec9c133 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b2b51b72c3128d600d0c155ba1c3deae = $(`<div id="html_b2b51b72c3128d600d0c155ba1c3deae" style="width: 100.0%; height: 100.0%;"><b>Stop #9: QUEENS BLVD/58 ST</b><br>Stop ID: 551622</div>`)[0];
+                popup_1f92b83c309dd3150291ffd0aec9c133.setContent(html_b2b51b72c3128d600d0c155ba1c3deae);
+            
+        
+
+        circle_marker_77f991907270c541150ac777a6cdc441.bindPopup(popup_1f92b83c309dd3150291ffd0aec9c133)
+        ;
+
+        
+    
+    
+            circle_marker_77f991907270c541150ac777a6cdc441.bindTooltip(
+                `<div>
+                     QUEENS BLVD/58 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b07e993ddadbdf38b2c216cb4b54856c = L.circleMarker(
+                [40.741289, -73.904435],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_308bbe25d1930cc7d79c3f4b05ff8f9b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b2e477dcfcf1af226c6ec79b750fe3c6 = $(`<div id="html_b2e477dcfcf1af226c6ec79b750fe3c6" style="width: 100.0%; height: 100.0%;"><b>Stop #10: QUEENS BLVD/60 ST</b><br>Stop ID: 551624</div>`)[0];
+                popup_308bbe25d1930cc7d79c3f4b05ff8f9b.setContent(html_b2e477dcfcf1af226c6ec79b750fe3c6);
+            
+        
+
+        circle_marker_b07e993ddadbdf38b2c216cb4b54856c.bindPopup(popup_308bbe25d1930cc7d79c3f4b05ff8f9b)
+        ;
+
+        
+    
+    
+            circle_marker_b07e993ddadbdf38b2c216cb4b54856c.bindTooltip(
+                `<div>
+                     QUEENS BLVD/60 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_713e9bb3845a5bf777b25435ef29c7f6 = L.circleMarker(
+                [40.741042, -73.902394],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_e8cc8bb88cf5e854d5b302395dc21ac3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_690561607c4175f28a1f4047d59526fd = $(`<div id="html_690561607c4175f28a1f4047d59526fd" style="width: 100.0%; height: 100.0%;"><b>Stop #11: QUEENS BLVD/61 ST</b><br>Stop ID: 551626</div>`)[0];
+                popup_e8cc8bb88cf5e854d5b302395dc21ac3.setContent(html_690561607c4175f28a1f4047d59526fd);
+            
+        
+
+        circle_marker_713e9bb3845a5bf777b25435ef29c7f6.bindPopup(popup_e8cc8bb88cf5e854d5b302395dc21ac3)
+        ;
+
+        
+    
+    
+            circle_marker_713e9bb3845a5bf777b25435ef29c7f6.bindTooltip(
+                `<div>
+                     QUEENS BLVD/61 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e70dad58e8b2e68e189f6f4ccb729bd0 = L.circleMarker(
+                [40.740733, -73.899812],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_6c192f84e41e0fe33076566f8fe4685f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cec5f0e764bec5f9b7064f9acdab5752 = $(`<div id="html_cec5f0e764bec5f9b7064f9acdab5752" style="width: 100.0%; height: 100.0%;"><b>Stop #12: QUEENS BLVD/65 PL</b><br>Stop ID: 551628</div>`)[0];
+                popup_6c192f84e41e0fe33076566f8fe4685f.setContent(html_cec5f0e764bec5f9b7064f9acdab5752);
+            
+        
+
+        circle_marker_e70dad58e8b2e68e189f6f4ccb729bd0.bindPopup(popup_6c192f84e41e0fe33076566f8fe4685f)
+        ;
+
+        
+    
+    
+            circle_marker_e70dad58e8b2e68e189f6f4ccb729bd0.bindTooltip(
+                `<div>
+                     QUEENS BLVD/65 PL
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4dfbb4e26dfad9dbe7ae278e5e782bdf = L.circleMarker(
+                [40.740067, -73.895982],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_3007747eeed2e0c3bf0f1c67fabe8bf3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e3d53e0e671d0ec2fa2c926a63d2d7ee = $(`<div id="html_e3d53e0e671d0ec2fa2c926a63d2d7ee" style="width: 100.0%; height: 100.0%;"><b>Stop #13: QUEENS BLVD/69 ST</b><br>Stop ID: 553407</div>`)[0];
+                popup_3007747eeed2e0c3bf0f1c67fabe8bf3.setContent(html_e3d53e0e671d0ec2fa2c926a63d2d7ee);
+            
+        
+
+        circle_marker_4dfbb4e26dfad9dbe7ae278e5e782bdf.bindPopup(popup_3007747eeed2e0c3bf0f1c67fabe8bf3)
+        ;
+
+        
+    
+    
+            circle_marker_4dfbb4e26dfad9dbe7ae278e5e782bdf.bindTooltip(
+                `<div>
+                     QUEENS BLVD/69 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3cdf785de39d8c553fe1817404aacdc5 = L.circleMarker(
+                [40.739327, -73.892064],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_d1468da3e9302a67a1ce7f70cf6b8bf7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9c5aa470b95f4fa252ee181dcecd62c3 = $(`<div id="html_9c5aa470b95f4fa252ee181dcecd62c3" style="width: 100.0%; height: 100.0%;"><b>Stop #14: QUEENS BLVD/72 ST</b><br>Stop ID: 551634</div>`)[0];
+                popup_d1468da3e9302a67a1ce7f70cf6b8bf7.setContent(html_9c5aa470b95f4fa252ee181dcecd62c3);
+            
+        
+
+        circle_marker_3cdf785de39d8c553fe1817404aacdc5.bindPopup(popup_d1468da3e9302a67a1ce7f70cf6b8bf7)
+        ;
+
+        
+    
+    
+            circle_marker_3cdf785de39d8c553fe1817404aacdc5.bindTooltip(
+                `<div>
+                     QUEENS BLVD/72 ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4510cfc1191a54c6b188be9850cda2e8 = L.circleMarker(
+                [40.73821, -73.886248],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_13278e6b6163716c7576413d6ca7feff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6d3e99c6a390539b1c370b7db193672d = $(`<div id="html_6d3e99c6a390539b1c370b7db193672d" style="width: 100.0%; height: 100.0%;"><b>Stop #15: QUEENS BLVD/IRELAND ST</b><br>Stop ID: 553037</div>`)[0];
+                popup_13278e6b6163716c7576413d6ca7feff.setContent(html_6d3e99c6a390539b1c370b7db193672d);
+            
+        
+
+        circle_marker_4510cfc1191a54c6b188be9850cda2e8.bindPopup(popup_13278e6b6163716c7576413d6ca7feff)
+        ;
+
+        
+    
+    
+            circle_marker_4510cfc1191a54c6b188be9850cda2e8.bindTooltip(
+                `<div>
+                     QUEENS BLVD/IRELAND ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a4729e4f29050f90fe1bce23e1327fdf = L.circleMarker(
+                [40.737542, -73.882664],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_4b0f9122b22f32743daff5179eca7433 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_176b0dc9e7823e7b6a1d3b0b7ea2cdc7 = $(`<div id="html_176b0dc9e7823e7b6a1d3b0b7ea2cdc7" style="width: 100.0%; height: 100.0%;"><b>Stop #16: QUEENS BLVD/51 AV</b><br>Stop ID: 551638</div>`)[0];
+                popup_4b0f9122b22f32743daff5179eca7433.setContent(html_176b0dc9e7823e7b6a1d3b0b7ea2cdc7);
+            
+        
+
+        circle_marker_a4729e4f29050f90fe1bce23e1327fdf.bindPopup(popup_4b0f9122b22f32743daff5179eca7433)
+        ;
+
+        
+    
+    
+            circle_marker_a4729e4f29050f90fe1bce23e1327fdf.bindTooltip(
+                `<div>
+                     QUEENS BLVD/51 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a8285a79b4058b919544a20fd89e164 = L.circleMarker(
+                [40.737064, -73.880201],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_95aaac62c42cf2e02e4d8a5485b8f741 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_940e3cee6d6b5f9d25e4dc68531f4510 = $(`<div id="html_940e3cee6d6b5f9d25e4dc68531f4510" style="width: 100.0%; height: 100.0%;"><b>Stop #17: QUEENS BLVD/GOLDSMITH ST</b><br>Stop ID: 551640</div>`)[0];
+                popup_95aaac62c42cf2e02e4d8a5485b8f741.setContent(html_940e3cee6d6b5f9d25e4dc68531f4510);
+            
+        
+
+        circle_marker_3a8285a79b4058b919544a20fd89e164.bindPopup(popup_95aaac62c42cf2e02e4d8a5485b8f741)
+        ;
+
+        
+    
+    
+            circle_marker_3a8285a79b4058b919544a20fd89e164.bindTooltip(
+                `<div>
+                     QUEENS BLVD/GOLDSMITH ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3f2640311c547e9d6c4abed49d411f58 = L.circleMarker(
+                [40.736488, -73.877711],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_c4bc4d915a4baaa8ea70a6cac4a0073f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf09753b1a791323f220511307d7bb58 = $(`<div id="html_bf09753b1a791323f220511307d7bb58" style="width: 100.0%; height: 100.0%;"><b>Stop #18: QUEENS BLVD/GRAND AV</b><br>Stop ID: 551641</div>`)[0];
+                popup_c4bc4d915a4baaa8ea70a6cac4a0073f.setContent(html_bf09753b1a791323f220511307d7bb58);
+            
+        
+
+        circle_marker_3f2640311c547e9d6c4abed49d411f58.bindPopup(popup_c4bc4d915a4baaa8ea70a6cac4a0073f)
+        ;
+
+        
+    
+    
+            circle_marker_3f2640311c547e9d6c4abed49d411f58.bindTooltip(
+                `<div>
+                     QUEENS BLVD/GRAND AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5b1d47a2c3ff9a659fd986b4aaae2774 = L.circleMarker(
+                [40.735399, -73.876143],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_f403684005404e54eb8df1e3447f8770 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f666b2f32a33aa0eb2e90d02c7cadffa = $(`<div id="html_f666b2f32a33aa0eb2e90d02c7cadffa" style="width: 100.0%; height: 100.0%;"><b>Stop #19: QUEENS BLVD/55 AV</b><br>Stop ID: 504398</div>`)[0];
+                popup_f403684005404e54eb8df1e3447f8770.setContent(html_f666b2f32a33aa0eb2e90d02c7cadffa);
+            
+        
+
+        circle_marker_5b1d47a2c3ff9a659fd986b4aaae2774.bindPopup(popup_f403684005404e54eb8df1e3447f8770)
+        ;
+
+        
+    
+    
+            circle_marker_5b1d47a2c3ff9a659fd986b4aaae2774.bindTooltip(
+                `<div>
+                     QUEENS BLVD/55 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c0f8c595d690fb2c9cbb654483a6b0c4 = L.circleMarker(
+                [40.733377, -73.870851],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_f50afbd02bac1ff64e12c197dc1db23c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d4537264895b95ed2b3946d260a3e0a9 = $(`<div id="html_d4537264895b95ed2b3946d260a3e0a9" style="width: 100.0%; height: 100.0%;"><b>Stop #20: QUEENS BLVD/WOODHAVEN BLVD</b><br>Stop ID: 504400</div>`)[0];
+                popup_f50afbd02bac1ff64e12c197dc1db23c.setContent(html_d4537264895b95ed2b3946d260a3e0a9);
+            
+        
+
+        circle_marker_c0f8c595d690fb2c9cbb654483a6b0c4.bindPopup(popup_f50afbd02bac1ff64e12c197dc1db23c)
+        ;
+
+        
+    
+    
+            circle_marker_c0f8c595d690fb2c9cbb654483a6b0c4.bindTooltip(
+                `<div>
+                     QUEENS BLVD/WOODHAVEN BLVD
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e65878611213f67488a11191fc9d36e = L.circleMarker(
+                [40.732402, -73.868197],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_6e20ce6493ac348dc38b272005ac2b64 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69809cdc4e05f88d7fb3a2b1d3ced2f6 = $(`<div id="html_69809cdc4e05f88d7fb3a2b1d3ced2f6" style="width: 100.0%; height: 100.0%;"><b>Stop #21: QUEENS BLVD/ELIOT AV</b><br>Stop ID: 504401</div>`)[0];
+                popup_6e20ce6493ac348dc38b272005ac2b64.setContent(html_69809cdc4e05f88d7fb3a2b1d3ced2f6);
+            
+        
+
+        circle_marker_6e65878611213f67488a11191fc9d36e.bindPopup(popup_6e20ce6493ac348dc38b272005ac2b64)
+        ;
+
+        
+    
+    
+            circle_marker_6e65878611213f67488a11191fc9d36e.bindTooltip(
+                `<div>
+                     QUEENS BLVD/ELIOT AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_33d4fd254c8649e2733345d30632f17e = L.circleMarker(
+                [40.730656, -73.864551],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_98043ae69a2004be1da94670cee71524 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2d627f2fd39860e40e604a046c55beea = $(`<div id="html_2d627f2fd39860e40e604a046c55beea" style="width: 100.0%; height: 100.0%;"><b>Stop #22: QUEENS BLVD/63 AV</b><br>Stop ID: 551644</div>`)[0];
+                popup_98043ae69a2004be1da94670cee71524.setContent(html_2d627f2fd39860e40e604a046c55beea);
+            
+        
+
+        circle_marker_33d4fd254c8649e2733345d30632f17e.bindPopup(popup_98043ae69a2004be1da94670cee71524)
+        ;
+
+        
+    
+    
+            circle_marker_33d4fd254c8649e2733345d30632f17e.bindTooltip(
+                `<div>
+                     QUEENS BLVD/63 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0202382df81eb2abd9b091dd93942844 = L.circleMarker(
+                [40.729817, -73.862207],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_66bbd7564141be4aea2d4e6b695bcab2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0982c5114756f14f748f9bf1c0a2f30b = $(`<div id="html_0982c5114756f14f748f9bf1c0a2f30b" style="width: 100.0%; height: 100.0%;"><b>Stop #23: QUEENS BLVD/63 DR</b><br>Stop ID: 551645</div>`)[0];
+                popup_66bbd7564141be4aea2d4e6b695bcab2.setContent(html_0982c5114756f14f748f9bf1c0a2f30b);
+            
+        
+
+        circle_marker_0202382df81eb2abd9b091dd93942844.bindPopup(popup_66bbd7564141be4aea2d4e6b695bcab2)
+        ;
+
+        
+    
+    
+            circle_marker_0202382df81eb2abd9b091dd93942844.bindTooltip(
+                `<div>
+                     QUEENS BLVD/63 DR
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7f3b92332fe9d3854a877e9944c2c210 = L.circleMarker(
+                [40.728403, -73.858329],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_35a80a0e0fc01fde7203de6adcdd975e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_668441afabf7b12fcb53d65f44a7c8ee = $(`<div id="html_668441afabf7b12fcb53d65f44a7c8ee" style="width: 100.0%; height: 100.0%;"><b>Stop #24: QUEENS BLVD/65 RD</b><br>Stop ID: 553410</div>`)[0];
+                popup_35a80a0e0fc01fde7203de6adcdd975e.setContent(html_668441afabf7b12fcb53d65f44a7c8ee);
+            
+        
+
+        circle_marker_7f3b92332fe9d3854a877e9944c2c210.bindPopup(popup_35a80a0e0fc01fde7203de6adcdd975e)
+        ;
+
+        
+    
+    
+            circle_marker_7f3b92332fe9d3854a877e9944c2c210.bindTooltip(
+                `<div>
+                     QUEENS BLVD/65 RD
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_013da1dba8913944fbfda8847e08d83b = L.circleMarker(
+                [40.726715, -73.853724],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_437a8229847d938e2ed4f428105a5d80 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e0a94c19722b857389360a54cf4f2c2 = $(`<div id="html_1e0a94c19722b857389360a54cf4f2c2" style="width: 100.0%; height: 100.0%;"><b>Stop #25: QUEENS BLVD/67 AV</b><br>Stop ID: 551651</div>`)[0];
+                popup_437a8229847d938e2ed4f428105a5d80.setContent(html_1e0a94c19722b857389360a54cf4f2c2);
+            
+        
+
+        circle_marker_013da1dba8913944fbfda8847e08d83b.bindPopup(popup_437a8229847d938e2ed4f428105a5d80)
+        ;
+
+        
+    
+    
+            circle_marker_013da1dba8913944fbfda8847e08d83b.bindTooltip(
+                `<div>
+                     QUEENS BLVD/67 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5ba001db0a20874e0c1de5cf89eb7967 = L.circleMarker(
+                [40.724188, -73.849989],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_a13c930758643c29144c9e521ed21a50 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ca80664dfeccb130adeb7e67532aaf60 = $(`<div id="html_ca80664dfeccb130adeb7e67532aaf60" style="width: 100.0%; height: 100.0%;"><b>Stop #26: QUEENS BLVD/68 DR</b><br>Stop ID: 551654</div>`)[0];
+                popup_a13c930758643c29144c9e521ed21a50.setContent(html_ca80664dfeccb130adeb7e67532aaf60);
+            
+        
+
+        circle_marker_5ba001db0a20874e0c1de5cf89eb7967.bindPopup(popup_a13c930758643c29144c9e521ed21a50)
+        ;
+
+        
+    
+    
+            circle_marker_5ba001db0a20874e0c1de5cf89eb7967.bindTooltip(
+                `<div>
+                     QUEENS BLVD/68 DR
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e66263e30e6d43e30acc603043af964 = L.circleMarker(
+                [40.722728, -73.847553],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_06ee67c45cd950fe2eacd54d6504bc83 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2dc090ec7361e3e9c8179aa74d768afc = $(`<div id="html_2dc090ec7361e3e9c8179aa74d768afc" style="width: 100.0%; height: 100.0%;"><b>Stop #27: QUEENS BLVD/YELLOWSTONE BLVD</b><br>Stop ID: 551656</div>`)[0];
+                popup_06ee67c45cd950fe2eacd54d6504bc83.setContent(html_2dc090ec7361e3e9c8179aa74d768afc);
+            
+        
+
+        circle_marker_8e66263e30e6d43e30acc603043af964.bindPopup(popup_06ee67c45cd950fe2eacd54d6504bc83)
+        ;
+
+        
+    
+    
+            circle_marker_8e66263e30e6d43e30acc603043af964.bindTooltip(
+                `<div>
+                     QUEENS BLVD/YELLOWSTONE BLVD
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c10b584da1ddf04e05605e7d9531b061 = L.circleMarker(
+                [40.72115, -73.843898],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_aa6fb7b52c1c693255024b8ba2ecbd56 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_23ab2fc613db87128174a34bcdb24b5f = $(`<div id="html_23ab2fc613db87128174a34bcdb24b5f" style="width: 100.0%; height: 100.0%;"><b>Stop #28: QUEENS BLVD/71 AV</b><br>Stop ID: 551657</div>`)[0];
+                popup_aa6fb7b52c1c693255024b8ba2ecbd56.setContent(html_23ab2fc613db87128174a34bcdb24b5f);
+            
+        
+
+        circle_marker_c10b584da1ddf04e05605e7d9531b061.bindPopup(popup_aa6fb7b52c1c693255024b8ba2ecbd56)
+        ;
+
+        
+    
+    
+            circle_marker_c10b584da1ddf04e05605e7d9531b061.bindTooltip(
+                `<div>
+                     QUEENS BLVD/71 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c008e1d1bc3d2f906245bf0291477ef = L.circleMarker(
+                [40.719282, -73.839729],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_69495e05584c071f9e62e766f77b0dbd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fa86cf634aac70a0574e2bf8edd8fe78 = $(`<div id="html_fa86cf634aac70a0574e2bf8edd8fe78" style="width: 100.0%; height: 100.0%;"><b>Stop #29: QUEENS BLVD/ASCAN AV</b><br>Stop ID: 551660</div>`)[0];
+                popup_69495e05584c071f9e62e766f77b0dbd.setContent(html_fa86cf634aac70a0574e2bf8edd8fe78);
+            
+        
+
+        circle_marker_6c008e1d1bc3d2f906245bf0291477ef.bindPopup(popup_69495e05584c071f9e62e766f77b0dbd)
+        ;
+
+        
+    
+    
+            circle_marker_6c008e1d1bc3d2f906245bf0291477ef.bindTooltip(
+                `<div>
+                     QUEENS BLVD/ASCAN AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_74ddebfd75c33e8b70a1589c4bb67aca = L.circleMarker(
+                [40.717471, -73.835903],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_22dbaee5ce4e8c3eafc4ff8d2f7b3e32 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b8319d91ce76d2de544bd8e8f8e524d3 = $(`<div id="html_b8319d91ce76d2de544bd8e8f8e524d3" style="width: 100.0%; height: 100.0%;"><b>Stop #30: QUEENS BLVD/76 AV</b><br>Stop ID: 551663</div>`)[0];
+                popup_22dbaee5ce4e8c3eafc4ff8d2f7b3e32.setContent(html_b8319d91ce76d2de544bd8e8f8e524d3);
+            
+        
+
+        circle_marker_74ddebfd75c33e8b70a1589c4bb67aca.bindPopup(popup_22dbaee5ce4e8c3eafc4ff8d2f7b3e32)
+        ;
+
+        
+    
+    
+            circle_marker_74ddebfd75c33e8b70a1589c4bb67aca.bindTooltip(
+                `<div>
+                     QUEENS BLVD/76 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9558473f656ecdcfc38d209b01831cd = L.circleMarker(
+                [40.715869, -73.833643],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_0e6490b3a953817dbe290b6e946c28a9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ad6282092cecd43836adcb390e3ea3c3 = $(`<div id="html_ad6282092cecd43836adcb390e3ea3c3" style="width: 100.0%; height: 100.0%;"><b>Stop #31: QUEENS BLVD/77 AV</b><br>Stop ID: 551664</div>`)[0];
+                popup_0e6490b3a953817dbe290b6e946c28a9.setContent(html_ad6282092cecd43836adcb390e3ea3c3);
+            
+        
+
+        circle_marker_a9558473f656ecdcfc38d209b01831cd.bindPopup(popup_0e6490b3a953817dbe290b6e946c28a9)
+        ;
+
+        
+    
+    
+            circle_marker_a9558473f656ecdcfc38d209b01831cd.bindTooltip(
+                `<div>
+                     QUEENS BLVD/77 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_40064abf9925f30bfb4b7cedaeb6b68f = L.circleMarker(
+                [40.714421, -73.831749],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_121273514ecc4e059fd92e15f7b1029a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b26a6480bd074268e10d057f31be3365 = $(`<div id="html_b26a6480bd074268e10d057f31be3365" style="width: 100.0%; height: 100.0%;"><b>Stop #32: QUEENS BLVD/UNION TPKE</b><br>Stop ID: 502490</div>`)[0];
+                popup_121273514ecc4e059fd92e15f7b1029a.setContent(html_b26a6480bd074268e10d057f31be3365);
+            
+        
+
+        circle_marker_40064abf9925f30bfb4b7cedaeb6b68f.bindPopup(popup_121273514ecc4e059fd92e15f7b1029a)
+        ;
+
+        
+    
+    
+            circle_marker_40064abf9925f30bfb4b7cedaeb6b68f.bindTooltip(
+                `<div>
+                     QUEENS BLVD/UNION TPKE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5e8e0e3d87b23a0260417ac474ae575e = L.circleMarker(
+                [40.713624, -73.829759],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_2faa9c1e840143ace8aa72d1f9d7843a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_82a5c7d137d971b396065ea2fe3b0693 = $(`<div id="html_82a5c7d137d971b396065ea2fe3b0693" style="width: 100.0%; height: 100.0%;"><b>Stop #33: QUEENS BLVD/80 RD</b><br>Stop ID: 550378</div>`)[0];
+                popup_2faa9c1e840143ace8aa72d1f9d7843a.setContent(html_82a5c7d137d971b396065ea2fe3b0693);
+            
+        
+
+        circle_marker_5e8e0e3d87b23a0260417ac474ae575e.bindPopup(popup_2faa9c1e840143ace8aa72d1f9d7843a)
+        ;
+
+        
+    
+    
+            circle_marker_5e8e0e3d87b23a0260417ac474ae575e.bindTooltip(
+                `<div>
+                     QUEENS BLVD/80 RD
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c54f89d9c536e807af8223d4739ffcce = L.circleMarker(
+                [40.71184, -73.825475],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_7bbffebbc04d53416efa544acd7adee3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3c2de2bb1d6e7ad868db7fa9dd93a7ab = $(`<div id="html_3c2de2bb1d6e7ad868db7fa9dd93a7ab" style="width: 100.0%; height: 100.0%;"><b>Stop #34: QUEENS BLVD/ 83 AV</b><br>Stop ID: 551669</div>`)[0];
+                popup_7bbffebbc04d53416efa544acd7adee3.setContent(html_3c2de2bb1d6e7ad868db7fa9dd93a7ab);
+            
+        
+
+        circle_marker_c54f89d9c536e807af8223d4739ffcce.bindPopup(popup_7bbffebbc04d53416efa544acd7adee3)
+        ;
+
+        
+    
+    
+            circle_marker_c54f89d9c536e807af8223d4739ffcce.bindTooltip(
+                `<div>
+                     QUEENS BLVD/ 83 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5339f4995f44af788438bfa8a932cc07 = L.circleMarker(
+                [40.708881, -73.819009],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_bbb90f6be2416b65feadc29c94ba7761 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aff6f4fc9dbd52e6f63c012acee9b01b = $(`<div id="html_aff6f4fc9dbd52e6f63c012acee9b01b" style="width: 100.0%; height: 100.0%;"><b>Stop #35: QUEENS BLVD/MAIN ST</b><br>Stop ID: 505009</div>`)[0];
+                popup_bbb90f6be2416b65feadc29c94ba7761.setContent(html_aff6f4fc9dbd52e6f63c012acee9b01b);
+            
+        
+
+        circle_marker_5339f4995f44af788438bfa8a932cc07.bindPopup(popup_bbb90f6be2416b65feadc29c94ba7761)
+        ;
+
+        
+    
+    
+            circle_marker_5339f4995f44af788438bfa8a932cc07.bindTooltip(
+                `<div>
+                     QUEENS BLVD/MAIN ST
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a8e1d3d2bb436befc033ecf9c811b4d = L.circleMarker(
+                [40.706155, -73.816825],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_dd9adbe991deb5ed77d3285a13b42adc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a958949b1f2260e422cf144f987679b6 = $(`<div id="html_a958949b1f2260e422cf144f987679b6" style="width: 100.0%; height: 100.0%;"><b>Stop #36: QUEENS BLVD/87 AV</b><br>Stop ID: 505032</div>`)[0];
+                popup_dd9adbe991deb5ed77d3285a13b42adc.setContent(html_a958949b1f2260e422cf144f987679b6);
+            
+        
+
+        circle_marker_3a8e1d3d2bb436befc033ecf9c811b4d.bindPopup(popup_dd9adbe991deb5ed77d3285a13b42adc)
+        ;
+
+        
+    
+    
+            circle_marker_3a8e1d3d2bb436befc033ecf9c811b4d.bindTooltip(
+                `<div>
+                     QUEENS BLVD/87 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3faaa703be140e15273295a5429ac247 = L.circleMarker(
+                [40.702706, -73.81448],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_be281f8c550200bfc0a5c8632b8b0632 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_437de9908b97892837eddd98e6d9477a = $(`<div id="html_437de9908b97892837eddd98e6d9477a" style="width: 100.0%; height: 100.0%;"><b>Stop #37: QUEENS BLVD/JAMAICA AV</b><br>Stop ID: 551678</div>`)[0];
+                popup_be281f8c550200bfc0a5c8632b8b0632.setContent(html_437de9908b97892837eddd98e6d9477a);
+            
+        
+
+        circle_marker_3faaa703be140e15273295a5429ac247.bindPopup(popup_be281f8c550200bfc0a5c8632b8b0632)
+        ;
+
+        
+    
+    
+            circle_marker_3faaa703be140e15273295a5429ac247.bindTooltip(
+                `<div>
+                     QUEENS BLVD/JAMAICA AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_298e50130b2cb2ef937aeb02fdf44513 = L.circleMarker(
+                [40.702128, -73.810926],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_674926624624f87eca9ed3190361bd98 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6bc789bfa5a8bf5395493be945d3edc = $(`<div id="html_f6bc789bfa5a8bf5395493be945d3edc" style="width: 100.0%; height: 100.0%;"><b>Stop #38: JAMAICA AV/144 PL</b><br>Stop ID: 504196</div>`)[0];
+                popup_674926624624f87eca9ed3190361bd98.setContent(html_f6bc789bfa5a8bf5395493be945d3edc);
+            
+        
+
+        circle_marker_298e50130b2cb2ef937aeb02fdf44513.bindPopup(popup_674926624624f87eca9ed3190361bd98)
+        ;
+
+        
+    
+    
+            circle_marker_298e50130b2cb2ef937aeb02fdf44513.bindTooltip(
+                `<div>
+                     JAMAICA AV/144 PL
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_08806eca2cbcb755bf0f95ec5edd13f1 = L.circleMarker(
+                [40.701297, -73.808002],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_6ee439fe5f194dbe820e567cf0ee2305 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_94a6fabc681dc74f51d95d1a96b9c62e = $(`<div id="html_94a6fabc681dc74f51d95d1a96b9c62e" style="width: 100.0%; height: 100.0%;"><b>Stop #39: SUTPHIN BLVD/91 AV</b><br>Stop ID: 550038</div>`)[0];
+                popup_6ee439fe5f194dbe820e567cf0ee2305.setContent(html_94a6fabc681dc74f51d95d1a96b9c62e);
+            
+        
+
+        circle_marker_08806eca2cbcb755bf0f95ec5edd13f1.bindPopup(popup_6ee439fe5f194dbe820e567cf0ee2305)
+        ;
+
+        
+    
+    
+            circle_marker_08806eca2cbcb755bf0f95ec5edd13f1.bindTooltip(
+                `<div>
+                     SUTPHIN BLVD/91 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_830f3cebb75393a0dd41c2399571d368 = L.circleMarker(
+                [40.697351, -73.805865],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_a702abcd432643e958bddab2da43888a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6591606ffbc43ad2a98190b2913067c6 = $(`<div id="html_6591606ffbc43ad2a98190b2913067c6" style="width: 100.0%; height: 100.0%;"><b>Stop #40: SUTPHIN BLVD/97 AV</b><br>Stop ID: 550040</div>`)[0];
+                popup_a702abcd432643e958bddab2da43888a.setContent(html_6591606ffbc43ad2a98190b2913067c6);
+            
+        
+
+        circle_marker_830f3cebb75393a0dd41c2399571d368.bindPopup(popup_a702abcd432643e958bddab2da43888a)
+        ;
+
+        
+    
+    
+            circle_marker_830f3cebb75393a0dd41c2399571d368.bindTooltip(
+                `<div>
+                     SUTPHIN BLVD/97 AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cc2806c24c6d860b0cf9b6363b83ea9f = L.circleMarker(
+                [40.696037, -73.804348],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_014c0058651dd05451a098adfba74b48 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f021bbf25bf95cff45244c229b5a323e = $(`<div id="html_f021bbf25bf95cff45244c229b5a323e" style="width: 100.0%; height: 100.0%;"><b>Stop #41: SUTPHIN BLVD/LIBERTY AV</b><br>Stop ID: 550041</div>`)[0];
+                popup_014c0058651dd05451a098adfba74b48.setContent(html_f021bbf25bf95cff45244c229b5a323e);
+            
+        
+
+        circle_marker_cc2806c24c6d860b0cf9b6363b83ea9f.bindPopup(popup_014c0058651dd05451a098adfba74b48)
+        ;
+
+        
+    
+    
+            circle_marker_cc2806c24c6d860b0cf9b6363b83ea9f.bindTooltip(
+                `<div>
+                     SUTPHIN BLVD/LIBERTY AV
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ba29aea02ab3535db40ac77aeb47914 = L.circleMarker(
+                [40.694459, -73.802052],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_de67d6160ead89918c8b7f1dd4fdeebc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e81265e28e5e97e7a7d571dda664ad8b = $(`<div id="html_e81265e28e5e97e7a7d571dda664ad8b" style="width: 100.0%; height: 100.0%;"><b>Stop #42: SUTPHIN BLVD/TUSKEGEE AIRMEN WAY</b><br>Stop ID: 550042</div>`)[0];
+                popup_de67d6160ead89918c8b7f1dd4fdeebc.setContent(html_e81265e28e5e97e7a7d571dda664ad8b);
+            
+        
+
+        circle_marker_0ba29aea02ab3535db40ac77aeb47914.bindPopup(popup_de67d6160ead89918c8b7f1dd4fdeebc)
+        ;
+
+        
+    
+    
+            circle_marker_0ba29aea02ab3535db40ac77aeb47914.bindTooltip(
+                `<div>
+                     SUTPHIN BLVD/TUSKEGEE AIRMEN WAY
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb943f53b817c335a7098cf03fb85511 = L.circleMarker(
+                [40.692957, -73.799],
+                {"bubblingMouseEvents": true, "color": "#113f67", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#113f67", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+        var popup_0e0787266ec470bae89f6051d93e281f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d34bf253453fa8b358031b8a0dac84bf = $(`<div id="html_d34bf253453fa8b358031b8a0dac84bf" style="width: 100.0%; height: 100.0%;"><b>Stop #43: 108 AV/SUTPHIN BLVD</b><br>Stop ID: 551684</div>`)[0];
+                popup_0e0787266ec470bae89f6051d93e281f.setContent(html_d34bf253453fa8b358031b8a0dac84bf);
+            
+        
+
+        circle_marker_fb943f53b817c335a7098cf03fb85511.bindPopup(popup_0e0787266ec470bae89f6051d93e281f)
+        ;
+
+        
+    
+    
+            circle_marker_fb943f53b817c335a7098cf03fb85511.bindTooltip(
+                `<div>
+                     108 AV/SUTPHIN BLVD
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5d9090d8dd01fcc997c5aca2df746925 = L.marker(
+                [40.693356, -73.794554],
+                {
+}
+            ).addTo(feature_group_b03054e78416dc65056f238061cdb720);
+        
+    
+            var icon_b5665550b88817d13eaedf8214fdfa44 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "stop",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ae052a69d92481d082cc8e5f42cdbb78 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4c06847184871fa681682c5b3028839a = $(`<div id="html_4c06847184871fa681682c5b3028839a" style="width: 100.0%; height: 100.0%;"><b>END: 157 ST/109 AV</b><br>Stop ID: 551687</div>`)[0];
+                popup_ae052a69d92481d082cc8e5f42cdbb78.setContent(html_4c06847184871fa681682c5b3028839a);
+            
+        
+
+        marker_5d9090d8dd01fcc997c5aca2df746925.bindPopup(popup_ae052a69d92481d082cc8e5f42cdbb78)
+        ;
+
+        
+    
+    
+            marker_5d9090d8dd01fcc997c5aca2df746925.bindTooltip(
+                `<div>
+                     Route Terminus
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5d9090d8dd01fcc997c5aca2df746925.setIcon(icon_b5665550b88817d13eaedf8214fdfa44);
+            
+    
+            feature_group_b03054e78416dc65056f238061cdb720.addTo(map_adbf97d6dc34a85dfec6ca818de97bce);
+        
+    
+            var layer_control_8b5feb2f2c182e79720436f7d5c412b2_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_9861c610ee022ef4e3ab930a45905ed4,
+                    "CartoDB Positron" : tile_layer_8f15daacb9a265667b798dda83dfee9b,
+                    "OpenStreetMap" : tile_layer_35d8af73de5968ad20d71024f898d6e1,
+                },
+                overlays :  {
+                    "Route Q60 Line" : feature_group_40ef55d9c87c0e22587d592d7f8b3e53,
+                    "Bus Stops" : feature_group_b03054e78416dc65056f238061cdb720,
+                },
+            };
+            let layer_control_8b5feb2f2c182e79720436f7d5c412b2 = L.control.layers(
+                layer_control_8b5feb2f2c182e79720436f7d5c412b2_layers.base_layers,
+                layer_control_8b5feb2f2c182e79720436f7d5c412b2_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_adbf97d6dc34a85dfec6ca818de97bce);
+
+        
+</script>
+</html>

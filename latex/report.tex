@@ -1,0 +1,163 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{float}
+
+\geometry{margin=1in}
+
+\title{Optimizing the Electrification of Bus Networks:\\A Capacitated Warehouse Location Approach}
+\author{Jorge Peris Belenguer}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction and Motivation}
+
+
+\subsection{Context and Relevance}
+The transition towards sustainable transportation is one of the most critical challenges of our time. Public transportation systems, particularly urban bus networks, play a major role in reducing a city's carbon footprint. In the context of Operations and Supply Chain Strategy, this transition is driven by the triple bottom line principle (economy, ecology, and society). The goal is to extend the scope of pure economic optimization toward sustainable development that meets present needs without compromising future generations. However, the large-scale deployment of electric buses requires significant infrastructural changes, most notably the remodeling of existing bus depots. Choosing which depots to remodel is a complex strategic decision that must balance financial efficiency with environmental benefits.
+
+\subsection{Project Objectives}
+This project aims to optimize the selection of bus depots for remodeling to support electric buses. By formulating the problem as a Capacitated Warehouse Location Problem (CWLP), we seek to achieve a strategic fit between the operational goal of being an efficient Supply Chain (minimizing the total costs of depot remodeling and route operations) and the overarching goal of being a sustainable Supply Chain. To achieve this, the model strictly enforces a sustainability target to ensure a minimum required reduction in emissions.
+
+\subsection{Dataset Description}
+The analysis relies on real world data from the New York Metropolitan Transportation Authority (MTA). The dataset comprises two main sources:
+\begin{itemize}
+    \item \textbf{MTA Bus Depots Data}: Scraped data detailing existing bus depots, their location, and the set of routes currently assigned to them.
+    \item \textbf{General Transit Feed Specification (GTFS)}: Routing data for Manhattan, Brooklyn, Bronx, and Queens. The GTFS data was processed using GeoPandas to extract the precise geographical alignment of each route and calculate its total distance. This distance serves as a proxy for the emissions produced by the route, assuming that longer routes generate more emissions when operated by diesel buses.
+\end{itemize}
+
+\section{Theoretical Review}
+\subsection{Strategic Fit and the New SCM Paradigm}
+According to the new paradigm of Supply Chain Management (Ivanov, 2017), the traditional objective of maximizing service levels while minimizing costs has been expanded into a "triangle" of objectives that includes maintaining resilience and sustainability. Our project aligns with this paradigm by proving that sustainability can simultaneously improve business processes when approached systematically, similar to the intermodal logistics optimizations seen in industry cases (e.g., Mercadona Case reducing $CO_2$ emissions while optimizing its network).
+
+\subsection{The Warehouse Location Problem (WLP) and CWLP}
+The Warehouse Location Problem (WLP) is a classic operations research tool for network design. It requires two simultaneous decisions: the location decision, which region should be opened, and the supply decision, from which facility should each market be served. When distributors have limited capacities, the problem becomes a Capacitated Warehouse Location Problem (CWLP). 
+
+In our study, each depot has a maximum capacity denoting the number of electric routes it can support. While traditional SC network design focuses on continuous cost minimization, modern design treats sustainability as a core operational constraint. Instead of monetizing carbon emissions, our CWLP model treats the environmental target as a hard constraint, directly embedding the ecology pillar of the Triple Bottom Line into the mathematical formulation.
+
+\section{Model Formulation}
+To solve the depot remodeling problem, we formulate it as a Mixed-Integer Linear Programming (MILP) model based on the CWLP structure. Below are described the sets, parameters, decision variables, constraints and objective function.
+
+\subsection{Sets}
+\begin{itemize}
+    \item $I$: Set of candidate bus depots to be remodeled ($i \in I$).
+    \item $J$: Set of operational bus routes ($j \in J$).
+\end{itemize}
+
+\subsection{Parameters}
+\begin{itemize}
+    \item $F_i$: Fixed cost of remodeling depot $i$ to support electric buses. This cost can be modeled as proportional to the physical size or baseline capacity of the depot.
+    \item $C_{ij}$: Operational cost of assigning route $j$ to depot $i$. This represents distance or time spent traveling empty from the depot to the start of the route. Since these routes have already been assigned a service station, this cost is not taken into account if the route does not change depots. On the other hand, the cost of changing it is proportional to the distance between the depots.
+    \item $K_i$: Capacity of depot $i$, measured in the maximum number of routes it can accommodate.
+    \item $E_j$: Emissions associated with route $j$. In this model, it is proportional to the total distance of the route extracted from the GTFS data.
+    \item $M_{env}$: The minimum environmental target (e.g., the minimum total distance of routes that must be electrified).
+\end{itemize}
+
+\subsection{Decision Variables}
+\begin{itemize}
+    \item $y_i \in \{0, 1\}$: 1 if depot $i$ is remodeled for electric buses, 0 otherwise.
+    \item $x_{ij} \in \{0, 1\}$: 1 if route $j$ is electrified and assigned to depot $i$, 0 otherwise. (If $\sum_i x_{ij} = 0$, the route remains diesel-operated).
+\end{itemize}
+
+\subsection{Objective Function}
+The objective is to minimize the total costs, which consist of the fixed costs of remodeling the chosen depots and the operational costs of assigning electrified routes to them.
+\begin{equation}
+    \min Z = \sum_{i \in I} F_i y_i + \sum_{i \in I} \sum_{j \in J} C_{ij} x_{ij}
+\end{equation}
+
+\subsection{Constraints}
+\textbf{1. Sustainability Target:} The total emissions saved by electrifying the selected routes must meet or exceed the predefined environmental goal.
+\begin{equation}
+    \sum_{i \in I} \sum_{j \in J} E_j x_{ij} \geq M_{env}
+\end{equation}
+
+\textbf{2. Depot Capacity:} A depot can only serve routes if it has been remodeled ($y_i = 1$). If remodeled, the number of routes assigned to it cannot exceed its capacity $K_i$.
+\begin{equation}
+    \sum_{j \in J} x_{ij} \leq K_i y_i \quad \forall i \in I
+\end{equation}
+
+\textbf{3. Single Assignment:} A route can be electrified and assigned to at most one depot.
+\begin{equation}
+    \sum_{i \in I} x_{ij} \leq 1 \quad \forall j \in J
+\end{equation}
+
+\textbf{4. Variable Domains:}
+\begin{equation}
+    y_i \in \{0, 1\} \quad \forall i \in I
+\end{equation}
+\begin{equation}
+    x_{ij} \in \{0, 1\} \quad \forall i \in I, \forall j \in J
+\end{equation}
+
+\subsection{Justification}
+Since the objective function seeks only to minimize remodeling and allocation costs—and does not take emissions into account—we use the sustainability constraint as a lever to force the model to optimize which depots and which routes to electrify. Because the model is deterministic, the parameter $M_{env}$ can be adjusted according to sustainability needs and objectives. Furthermore, the model allows routes to be reassigned to different depots, taking into account their maximum capacity and distance. Although it is a simplification, this formulation follows the structure of a CWLP, adapting to the problem at hand.
+
+\section{Implementation and Results}
+
+\subsection{Data Acquisition and Preprocessing}
+The data collection phase involved two primary automated scripts. First, \texttt{scrape\_mta\_depots.py} extracted the existing network structure of the MTA from the \href{https://en.wikipedia.org/wiki/Bus_depots_of_MTA_Regional_Bus_Operations}{wikipedia page} , producing a dataset of 26 operational bus depots, their exact geographical coordinates (latitude, longitude), and a list of their currently assigned routes. 
+
+Second, a comprehensive data wrangling script (\texttt{process\_gtfs.py}) was developed to process the General Transit Feed Specification (GTFS) open data for Manhattan, Brooklyn, Bronx, and Queens, from the \href{https://data.ny.gov/Transportation/MTA-General-Transit-Feed-Specification-GTFS-Static/fgm6-ccue/about_data}{New York open data portal}. Using the \texttt{geopandas} and \texttt{shapely} libraries, the script linked \texttt{routes.txt}, \texttt{trips.txt}, and \texttt{shapes.txt} to reconstruct the physical geometry (LineStrings) of each bus route. These geometries were projected to the local New York CRS (EPSG:2263) to precisely calculate the length of the routes in meters. This distance metric was established as the proxy for route emissions ($E_j$), creating a clean, unified \texttt{routes\_geometry.geojson} file encompassing 195 valid routes.
+
+\subsection{Preprocessing and Visualization}
+Before programming the MILP model, the files were reviewed. First, the route names were standardized so they would match across both sources, and routes that appear in the GTFs but are not listed on Wikipedia were filtered out; only 6 out of 195 do not have an assigned depot. For visualizations, the Folium library allows to plot routes and depots on a map of New York, as shown in figure \ref{fig:fol}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{follium.png}
+    \caption{Folium routes and depots visualization}
+    \label{fig:fol}
+\end{figure}
+
+\subsection{MILP Modeling with PuLP}
+The mathematical model was implemented in Python using the \texttt{PuLP} optimization library. The script (\texttt{MILP\_bus.py}) loads the preprocessed data and dynamically calculates the model parameters:
+\begin{itemize}
+    \item \textbf{Capacities ($K_i$) and Fixed Costs ($F_i$):} Depot capacities were set to their current number of routes plus a 50\% strategic expansion margin. The fixed cost of remodeling was modeled as a \$1,000,000 base cost plus \$100,000 per route of capacity.
+    \item \textbf{Operational Penalty ($C_{ij}$) via Haversine Distance:} To ensure geographical coherence in the assignments, a \textit{Haversine} distance function was implemented. If the solver assigns a route to its original depot, the operational cost is 0. However, if a route is reassigned to a different depot, it incurs a severe penalty proportional to the distance in kilometers between the original depot and the new depot. This models the deadhead cost proxy, favoring local reassignments over distant ones.
+    \item \textbf{Sustainability Target ($M_{env}$):} Calculated dynamically as a percentage of the total network distance and rounded to the nearest 100,000 meters.
+\end{itemize}
+Next, the Pulp model is initialized with 26 depots and 189 routes; the decision variables, objective function, and constraints are defined; and finally, the solver is run using CBC. The results are then printed to determine the total cost, which depots are to be remodeled, and which routes have been selected, indicating whether they have been reassigned to another depot.
+\subsection{Results: Scenario Analysis}
+To evaluate the sensitivity of the network, the model was solved under three different sustainability targets: electrifying 25\%, 30\%, and 35\% of the total network distance.
+
+\begin{table}[H]
+    \centering
+    \caption{Optimization Results across different Electrification Targets}
+    \vspace{0.2cm}
+    \begin{tabular}{l c c c}
+        \toprule
+        \textbf{Metric} & \textbf{25\% Target} & \textbf{30\% Target} & \textbf{35\% Target} \\
+        \midrule
+        \textbf{Distance Target (m)} & 1,700,000 & 2,000,000 & 2,400,000 \\
+        \textbf{Depots Remodeled} & 2 & 2 & 3 \\
+        \textbf{Routes Electrified} & 35 & 41 & 52 \\
+        \textbf{Routes Reassigned} & 15 & 21 & 23 \\
+        \textbf{Total Minimum Cost} & \$6,167,776 & \$7,269,885 & \$9,117,796 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Discussion and Conclusions}
+
+\subsection{Interpretation of Results}
+The scenario analysis vividly illustrates the central tension of the Capacitated Warehouse Location Problem: the trade-off between fixed infrastructure costs and operational routing costs. In the 25\% and 30\% scenarios, the solver found it economically optimal to remodel only 2 depots and pay the cost of reassigning routes to those depots. The model mathematically proves that saturating the capacity of a few centralized depots by incurring reasonable deadhead penalties is cheaper than paying the massive \$1M+ fixed cost of opening an additional facility. However, in the 35\% scenario, capacity constraints force the opening of a third depot, causing a significant jump in total costs (from \$7.2M to \$9.1M).
+
+\subsection{Model Limitations}
+While theoretically robust, the model has practical limitations. The operational cost $C_{ij}$ relies on a straight-line Haversine distance, which does not perfectly reflect real urban driving times or traffic congestion. Furthermore, the model operates under a deterministic framework; it does not account for the resilience of the power grid, charging times, or the peak electrical load that a saturated depot might demand.
+
+\subsection{Implications and Future Research}
+This project successfully demonstrates the new SCM paradigm: sustainability can be systematically integrated into complex logistical decisions without discarding cost efficiency. By treating emissions as a hard constraint rather than attempting to artificially monetize them, transit agencies can plan structural network transformations. Future research could expand this model into a multi-period deployment strategy, incorporating the \textit{Ripple Effect} to account for potential disruptions in the power grid, or include the data on number of busses adding complexity to the problem.
+
+\end{document}

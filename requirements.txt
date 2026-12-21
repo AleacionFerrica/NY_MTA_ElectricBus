@@ -1,0 +1,7 @@
+pandas
+geopandas
+shapely
+pulp
+folium
+beautifulsoup4
+ipykernel

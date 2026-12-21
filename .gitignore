@@ -1,0 +1,17 @@
+# Entorno
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Duplicados y documentación de terceros
+SCO_FinalProyect_JorgePeris.zip
+1-s2.0-S0022460X00928645-main.pdf
+docs/
+
+# Datos GTFS crudos (se descargan de la MTA)
+gtfs_*.zip
+gtfs_busco/
+Bus_Stop_Shelters_*.geojson
+
+# Salida local de map_results.py
+electrified_network_map.html

@@ -1,0 +1,185 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+% Theme selection
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Title Slide Info
+\title[Sustainable Bus Networks]{Optimizing the Electrification of Bus Networks}
+\subtitle{A Capacitated Warehouse Location Approach}
+\author{Jorge Peris Belenguer}
+\date{June 30, 2026}
+
+\begin{document}
+
+% Slide 1: Title
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Slide 2: Agenda
+\begin{frame}{Agenda}
+    \tableofcontents
+\end{frame}
+
+\section{Introduction and Objectives}
+
+% Slide 3: Introduction
+\begin{frame}{Context and Motivation}
+    \begin{itemize}
+        \item \textbf{The Challenge:} Electrifying urban bus networks is crucial to reducing carbon footprints.
+        \item \textbf{The Hurdle:} Requires massive infrastructure investments to remodel existing bus depots for charging.
+        \item \textbf{Supply Chain Strategy:} Driven by the \textbf{Triple Bottom Line} (Economy, Ecology, Society) to extend pure economic optimization toward sustainable development.
+        \item \textbf{Strategic Decision:} Which depots should be remodeled to maximize sustainability while minimizing costs?
+    \end{itemize}
+\end{frame}
+
+% Slide 4: Objectives
+\begin{frame}{Project Objectives}
+    \begin{block}{The Goal}
+        Achieve a \textbf{Strategic Fit} between an \textit{Efficient} Supply Chain (minimizing operational and fixed costs) and a \textit{Sustainable} Supply Chain (reducing emissions).
+    \end{block}
+    \vspace{0.5cm}
+    \begin{itemize}
+        \item Formulate the problem as a \textbf{Capacitated Warehouse Location Problem (CWLP)}.
+        \item Treat sustainability as a \textbf{hard constraint} rather than artificially monetizing carbon emissions.
+    \end{itemize}
+\end{frame}
+
+\section{Data and Methodology}
+
+% Slide 5: Data Sources
+\begin{frame}{Data Sources and Preprocessing}
+    Real-world data from the New York MTA:
+    \vspace{0.3cm}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \textbf{1. MTA Bus Depots}
+        \begin{itemize}
+            \item 26 operational depots.
+            \item Exact geographical coordinates.
+            \item Base capacity calculation (current routes + 50\% expansion margin).
+        \end{itemize}
+        
+        \column{0.5\textwidth}
+        \textbf{2. GTFS Open Data}
+        \begin{itemize}
+            \item Processed with \texttt{GeoPandas}.
+            \item 189 validated routes matched to depots.
+            \item \textbf{Distance (m)} extracted from \textit{LineStrings} used as a proxy for \textbf{Emissions ($E_j$)}.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+\section{Theoretical Framework \& Model}
+
+% Slide 6: Theory
+\begin{frame}{Theoretical Framework}
+    \begin{itemize}
+        \item \textbf{New SCM Paradigm (Ivanov, 2017):} Supply chains must balance efficiency, resilience, and sustainability.
+        \item \textbf{Warehouse Location Problem (WLP):} Determines optimal facility locations and supply assignments.
+        \item \textbf{CWLP:} Adds capacity limits to facilities.
+        \item \textbf{Application:} Depots = Facilities, Routes = Customers.
+    \end{itemize}
+\end{frame}
+
+% Slide 7: Mathematical Model (Parameters)
+\begin{frame}{MILP Formulation: Parameters}
+    \begin{itemize}
+        \item \textbf{$F_i$ (Fixed Cost):} Cost of remodeling depot $i$ (\$1M base + \$100k per route capacity).
+        \item \textbf{$C_{ij}$ (Operational Cost):} \textit{Haversine} distance penalty. If route $j$ stays in its original depot, cost is 0. If reassigned, it incurs a severe penalty proportional to the geographical distance (deadhead cost proxy).
+        \item \textbf{$K_i$ (Capacity):} Maximum number of routes depot $i$ can charge.
+        \item \textbf{$E_j$ (Emissions):} Route length in meters.
+        \item \textbf{$M_{env}$ (Target):} Minimum distance to be electrified.
+    \end{itemize}
+\end{frame}
+
+% Slide 8: Mathematical Model (Equations)
+\begin{frame}{MILP Formulation: Objective \& Constraints}
+    \textbf{Decision Variables:} $y_i \in \{0, 1\}$ (Remodel depot?), $x_{ij} \in \{0, 1\}$ (Assign route to depot?)
+    \vspace{0.3cm}
+    
+    \textbf{Objective: Minimize Total Cost}
+    \begin{equation*}
+        \min Z = \sum_{i \in I} F_i y_i + \sum_{i \in I} \sum_{j \in J} C_{ij} x_{ij}
+    \end{equation*}
+    
+    \textbf{Subject to:}
+    \begin{itemize}
+        \item \textbf{Sustainability Target:} $\sum_{i} \sum_{j} E_j x_{ij} \geq M_{env}$
+        \item \textbf{Depot Capacity:} $\sum_{j} x_{ij} \leq K_i y_i \quad \forall i$
+        \item \textbf{Single Assignment:} $\sum_{i} x_{ij} \leq 1 \quad \forall j$
+    \end{itemize}
+\end{frame}
+
+\section{Implementation and Results}
+
+% Slide 9: Implementation
+\begin{frame}{Implementation}
+    \begin{itemize}
+        \item \textbf{Python ecosystem:} \texttt{pandas}, \texttt{geopandas}, \texttt{shapely}.
+        \item \textbf{Optimization Engine:} \texttt{PuLP} with CBC solver.
+        \item \textbf{Scenario Analysis:} The model was tested under three different sustainability targets (25\%, 30\%, and 35\% of total network distance).
+    \end{itemize}
+\end{frame}
+
+% Slide 10: Results
+\begin{frame}{Optimization Results}
+    \begin{table}
+        \centering
+        \begin{tabular}{l c c c}
+            \toprule
+            \textbf{Metric} & \textbf{25\% Target} & \textbf{30\% Target} & \textbf{35\% Target} \\
+            \midrule
+            \textbf{Distance Target (m)} & 1,700,000 & 2,000,000 & 2,400,000 \\
+            \textbf{Depots Remodeled} & \textbf{2} & \textbf{2} & \textbf{3} \\
+            \textbf{Routes Electrified} & 35 & 41 & 52 \\
+            \textbf{Routes Reassigned} & 15 & 21 & High (Saturated) \\
+            \textbf{Total Minimum Cost} & \textbf{\$6.1M} & \textbf{\$7.2M} & \textbf{\$9.1M} \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+\section{Discussion and Conclusions}
+
+% Slide 11: Discussion
+\begin{frame}{Interpretation of Results}
+    \textbf{The Fixed vs. Operational Trade-off:}
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item In the 25\% and 30\% scenarios, the solver minimizes costs by opening \textbf{only 2 depots}.
+        \item It actively chooses to pay the \textit{Haversine penalty} to reassign up to 21 routes from their original depots to fully saturate the remodeled ones.
+        \item This mathematically proves that incurring local deadhead penalties is cheaper than paying the massive \$1M+ fixed cost of opening a 3rd depot.
+        \item Reaching the 35\% target forces the opening of a 3rd depot, causing a \$1.9M cost jump.
+    \end{itemize}
+\end{frame}
+
+% Slide 12: Conclusions & Future Work
+\begin{frame}{Conclusions and Future Work}
+    \begin{itemize}
+        \item \textbf{Implications:} Sustainability can be systematically integrated into complex logistical decisions without discarding cost efficiency (New SCM Paradigm).
+        \item \textbf{Limitations:} The model uses straight-line distance instead of real traffic routing and ignores power grid load constraints.
+        \item \textbf{Future Work:} 
+        \begin{itemize}
+            \item Use OpenStreetMap (OSRM) for precise street-level deadhead costs.
+            \item Implement multi-period deployment strategies.
+            \item Incorporate the \textit{Ripple Effect} to account for power grid disruptions.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+        \Huge \textbf{Thank you!} \\
+        \vspace{0.5cm}
+        \large Questions?
+    \end{center}
+\end{frame}
+
+\end{document}

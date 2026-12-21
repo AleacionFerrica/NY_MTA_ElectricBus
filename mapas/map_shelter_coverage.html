@@ -1,0 +1,4215 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_dd070344f289e3b46f6f7d51137508ec {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_dd070344f289e3b46f6f7d51137508ec" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_dd070344f289e3b46f6f7d51137508ec = L.map(
+                "map_dd070344f289e3b46f6f7d51137508ec",
+                {
+                    center: [40.761247, -73.963718],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_9d6f0000ac1191ae1ecb021774a377e9 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9d6f0000ac1191ae1ecb021774a377e9.addTo(map_dd070344f289e3b46f6f7d51137508ec);
+        
+    
+            var poly_line_96c88cd3c19c43dfa5a07d881eeb0486 = L.polyline(
+                [[40.761196, -73.963752], [40.761246, -73.96388], [40.761107, -73.963976], [40.760964, -73.964075], [40.760865, -73.96406], [40.760823, -73.964048], [40.760795, -73.964034], [40.760773, -73.964012], [40.760755, -73.963982], [40.760706, -73.963793], [40.76069, -73.963594], [40.760661, -73.963369], [40.76064, -73.963265], [40.7606, -73.963137], [40.76052, -73.962956], [40.760429, -73.962742], [40.760399, -73.962678], [40.760342, -73.962545], [40.760107, -73.962051], [40.760035, -73.961907], [40.760005, -73.961834], [40.759978, -73.961777], [40.75996, -73.961744], [40.759788, -73.96144], [40.759489, -73.960719], [40.759416, -73.960569], [40.758966, -73.959512], [40.758679, -73.958811], [40.758644, -73.958736], [40.758589, -73.958618], [40.758532, -73.95849], [40.75851, -73.958429], [40.758135, -73.957594], [40.758015, -73.957313], [40.757629, -73.956451], [40.757217, -73.955559], [40.75715, -73.955404], [40.756408, -73.953608], [40.756395, -73.953571], [40.756376, -73.953529], [40.7563, -73.95336], [40.755244, -73.950825], [40.754465, -73.949148], [40.754103, -73.948343], [40.753741, -73.947513], [40.75333, -73.946598], [40.753109, -73.946086], [40.753082, -73.946036], [40.753009, -73.945861], [40.752985, -73.94581], [40.752959, -73.945742], [40.752692, -73.945091], [40.752664, -73.945027], [40.752602, -73.944893], [40.752555, -73.944797], [40.752255, -73.94412], [40.751773, -73.942989], [40.751612, -73.942626], [40.751576, -73.942545], [40.751493, -73.942337], [40.751416, -73.942143], [40.751268, -73.941782], [40.751083, -73.941369], [40.750685, -73.940498], [40.750546, -73.940369], [40.750502, -73.940309], [40.750299, -73.939993], [40.75022, -73.939795], [40.750072, -73.93945], [40.749876, -73.938992], [40.749774, -73.938776], [40.749774, -73.938776], [40.74946, -73.93811], [40.749352, -73.93798], [40.749116, -73.937788], [40.748849, -73.937616], [40.748918, -73.937445], [40.748334, -73.936831], [40.748302, -73.936798], [40.748263, -73.936759], [40.747521, -73.936009], [40.747423, -73.935914], [40.747393, -73.935884], [40.74729, -73.935784], [40.747266, -73.935762], [40.747189, -73.935678], [40.746978, -73.935473], [40.746952, -73.935448], [40.746783, -73.935283], [40.746752, -73.935253], [40.746687, -73.935187], [40.746628, -73.935129], [40.746466, -73.93497], [40.746391, -73.934896], [40.746314, -73.934807], [40.746047, -73.934528], [40.745974, -73.934452], [40.745974, -73.934452], [40.745091, -73.933538], [40.745013, -73.933434], [40.744943, -73.933355], [40.744832, -73.933179], [40.744735, -73.932976], [40.744723, -73.93293], [40.744684, -73.932797], [40.744643, -73.93265], [40.74454, -73.931714], [40.744434, -73.930789], [40.744317, -73.929863], [40.744297, -73.92967], [40.744297, -73.92967], [40.744221, -73.928929], [40.74411, -73.928009], [40.743991, -73.927077], [40.743936, -73.926535], [40.743936, -73.926535], [40.7439, -73.926193], [40.743784, -73.925222], [40.743743, -73.924828], [40.743679, -73.92429], [40.743586, -73.923366], [40.743572, -73.923241], [40.743572, -73.923241], [40.743483, -73.922428], [40.743381, -73.921672], [40.743361, -73.921514], [40.743312, -73.920986], [40.743266, -73.920588], [40.743175, -73.919796], [40.743159, -73.919648], [40.743057, -73.918757], [40.743037, -73.9186], [40.743037, -73.9186], [40.742944, -73.917904], [40.742929, -73.917794], [40.742846, -73.917079], [40.742819, -73.916887], [40.742697, -73.915955], [40.742586, -73.915035], [40.742486, -73.914173], [40.742445, -73.913813], [40.742341, -73.912991], [40.742311, -73.912714], [40.742311, -73.912714], [40.742298, -73.912603], [40.742222, -73.911987], [40.742111, -73.911088], [40.742012, -73.910252], [40.74192, -73.90945], [40.741901, -73.90929], [40.741795, -73.908374], [40.741698, -73.907557], [40.741674, -73.907345], [40.741674, -73.907345], [40.741563, -73.906368], [40.741467, -73.905504], [40.741365, -73.904619], [40.741344, -73.904424], [40.741344, -73.904424], [40.741266, -73.903726], [40.741182, -73.90306], [40.741147, -73.902779], [40.741133, -73.902666], [40.74112, -73.902561], [40.741097, -73.902382], [40.741097, -73.902382], [40.741085, -73.902289], [40.741046, -73.901997], [40.741004, -73.90166], [40.740894, -73.900624], [40.740796, -73.899799], [40.740796, -73.899799], [40.740776, -73.899634], [40.740755, -73.8995], [40.740721, -73.899273], [40.740702, -73.899151], [40.740679, -73.898986], [40.740665, -73.898903], [40.740623, -73.89866], [40.740608, -73.898574], [40.740452, -73.897736], [40.740385, -73.897436], [40.740333, -73.897137], [40.740322, -73.897071], [40.740307, -73.89698], [40.740294, -73.896897], [40.740282, -73.896832], [40.740265, -73.896745], [40.740125, -73.895964], [40.740125, -73.895964], [40.740107, -73.895858], [40.739813, -73.894238], [40.739424, -73.892233], [40.739388, -73.892044], [40.739388, -73.892044], [40.739182, -73.890979], [40.739116, -73.89063], [40.739058, -73.890322], [40.738997, -73.889996], [40.738956, -73.889785], [40.738773, -73.88885], [40.738709, -73.888508], [40.738697, -73.88844], [40.738652, -73.888236], [40.738483, -73.887327], [40.738306, -73.886404], [40.738273, -73.886228], [40.738273, -73.886228], [40.738192, -73.88579], [40.738141, -73.885496], [40.738028, -73.88492], [40.737742, -73.883387], [40.737685, -73.883084], [40.737639, -73.882833], [40.737604, -73.882644], [40.737604, -73.882644], [40.737571, -73.882464], [40.737535, -73.882257], [40.737408, -73.881602], [40.73727, -73.880877], [40.737209, -73.880551], [40.737164, -73.880352], [40.737131, -73.880179], [40.737131, -73.880179], [40.736988, -73.879427], [40.736947, -73.87923], [40.736785, -73.878443], [40.736753, -73.87829], [40.73666, -73.877961], [40.736614, -73.87783], [40.736548, -73.877669], [40.736548, -73.877669], [40.736528, -73.87762], [40.736428, -73.87745], [40.736073, -73.876945], [40.735534, -73.87619], [40.735449, -73.876077], [40.735449, -73.876077], [40.735217, -73.87577], [40.735066, -73.875528], [40.734876, -73.875195], [40.734723, -73.874918], [40.734658, -73.874765], [40.734437, -73.874212], [40.734344, -73.873936], [40.734298, -73.873793], [40.73424, -73.873629], [40.733727, -73.871858], [40.73343, -73.870825], [40.73343, -73.870825], [40.73336, -73.870581], [40.733325, -73.870475], [40.7333, -73.870362], [40.733181, -73.869959], [40.732988, -73.869317], [40.732876, -73.869032], [40.732744, -73.868727], [40.732691, -73.868615], [40.732659, -73.868545], [40.732572, -73.868374], [40.73252, -73.868257], [40.732461, -73.868144], [40.732461, -73.868144], [40.732353, -73.867935], [40.732202, -73.86764], [40.731993, -73.867252], [40.731957, -73.86719], [40.731691, -73.86678], [40.731389, -73.86631], [40.73125, -73.866003], [40.731001, -73.86529], [40.730779, -73.864702], [40.730709, -73.864517], [40.730709, -73.864517], [40.730648, -73.864358], [40.730362, -73.863546], [40.730169, -73.862988], [40.729986, -73.862433], [40.729884, -73.862163], [40.729884, -73.862163], [40.729824, -73.862004], [40.72964, -73.861509], [40.729355, -73.860755], [40.729204, -73.860357], [40.728705, -73.858999], [40.728603, -73.858705], [40.728458, -73.858295], [40.728458, -73.858295], [40.728423, -73.858197], [40.728298, -73.857845], [40.728071, -73.857231], [40.727641, -73.856054], [40.727121, -73.854608], [40.726869, -73.853891], [40.726778, -73.853678], [40.726778, -73.853678], [40.726761, -73.853638], [40.726461, -73.852812], [40.726344, -73.852541], [40.726219, -73.852279], [40.726068, -73.851994], [40.725948, -73.851796], [40.725851, -73.851653], [40.725731, -73.851473], [40.725511, -73.851187], [40.725123, -73.85077], [40.724654, -73.850349], [40.724338, -73.850035], [40.724233, -73.849919], [40.724233, -73.849919], [40.723969, -73.849625], [40.72381, -73.849409], [40.723772, -73.849353], [40.723695, -73.849235], [40.723511, -73.848965], [40.723415, -73.848798], [40.72326, -73.848502], [40.723135, -73.848247], [40.722899, -73.847714], [40.722805, -73.847495], [40.722805, -73.847495], [40.722418, -73.84659], [40.722394, -73.846541], [40.721777, -73.845139], [40.72169, -73.84493], [40.721318, -73.844077], [40.721218, -73.843847], [40.721218, -73.843847], [40.720845, -73.842997], [40.720726, -73.842722], [40.720379, -73.841976], [40.720225, -73.841645], [40.719917, -73.840963], [40.719667, -73.84041], [40.719432, -73.839882], [40.719344, -73.839682], [40.719344, -73.839682], [40.718965, -73.838827], [40.718522, -73.837795], [40.718445, -73.837632], [40.718087, -73.836875], [40.717943, -73.836579], [40.717925, -73.836548], [40.717617, -73.836009], [40.717522, -73.835851], [40.717522, -73.835851], [40.717301, -73.835481], [40.717093, -73.835162], [40.716796, -73.834755], [40.71653, -73.834409], [40.716414, -73.834246], [40.716261, -73.834042], [40.716035, -73.833737], [40.715921, -73.833579], [40.715921, -73.833579], [40.715841, -73.833467], [40.715654, -73.833226], [40.715012, -73.832398], [40.714592, -73.831847], [40.71448, -73.83168], [40.71448, -73.83168], [40.71447, -73.831665], [40.71439, -73.831492], [40.714354, -73.831407], [40.714314, -73.831332], [40.714273, -73.831246], [40.714225, -73.831136], [40.714186, -73.83104], [40.713993, -73.830514], [40.71396, -73.83043], [40.713928, -73.830326], [40.713888, -73.830134], [40.713795, -73.82992], [40.7137, -73.829702], [40.7137, -73.829702], [40.713507, -73.829259], [40.712811, -73.827591], [40.712643, -73.827184], [40.712385, -73.826569], [40.711977, -73.825587], [40.71191, -73.825425], [40.71191, -73.825425], [40.71142, -73.824246], [40.710636, -73.822344], [40.710579, -73.822238], [40.710372, -73.821718], [40.710202, -73.821294], [40.710124, -73.821114], [40.710041, -73.820961], [40.709973, -73.820807], [40.709903, -73.820662], [40.709767, -73.820382], [40.70972, -73.820287], [40.709632, -73.820102], [40.709507, -73.819875], [40.70946, -73.819788], [40.709347, -73.819598], [40.709246, -73.819435], [40.709162, -73.819287], [40.709066, -73.819142], [40.708936, -73.818945], [40.708936, -73.818945], [40.70884, -73.818801], [40.708719, -73.818653], [40.708664, -73.818584], [40.708177, -73.818126], [40.707781, -73.817824], [40.707624, -73.817717], [40.706996, -73.817267], [40.706347, -73.816845], [40.706193, -73.816734], [40.706193, -73.816734], [40.705615, -73.816318], [40.704247, -73.815417], [40.704141, -73.815363], [40.703918, -73.815233], [40.703893, -73.815175], [40.703847, -73.815086], [40.703818, -73.815073], [40.703754, -73.815035], [40.702756, -73.8144], [40.702736, -73.814389], [40.702736, -73.814389], [40.702565, -73.814294], [40.702571, -73.813992], [40.702566, -73.813511], [40.702555, -73.813265], [40.702528, -73.812972], [40.70251, -73.812758], [40.702471, -73.812466], [40.702358, -73.811889], [40.702298, -73.81153], [40.702193, -73.810907], [40.702193, -73.810907], [40.702175, -73.810801], [40.702069, -73.81017], [40.702043, -73.810043], [40.70199, -73.809687], [40.701873, -73.808967], [40.701848, -73.808812], [40.701828, -73.808665], [40.701812, -73.80851], [40.701786, -73.807939], [40.701703, -73.807948], [40.701554, -73.807946], [40.701307, -73.807902], [40.701307, -73.807902], [40.701218, -73.807886], [40.700701, -73.807764], [40.700619, -73.807732], [40.700189, -73.807525], [40.700099, -73.807481], [40.700017, -73.807442], [40.699991, -73.807429], [40.699914, -73.807394], [40.699871, -73.807373], [40.699773, -73.807328], [40.69967, -73.807279], [40.699628, -73.807259], [40.699595, -73.807241], [40.699539, -73.807209], [40.699349, -73.807109], [40.699028, -73.806927], [40.698846, -73.806787], [40.69843, -73.806493], [40.698046, -73.806221], [40.697381, -73.805785], [40.697381, -73.805785], [40.697307, -73.805737], [40.697026, -73.80553], [40.696847, -73.805367], [40.696742, -73.805253], [40.696665, -73.805161], [40.696244, -73.804538], [40.696211, -73.804489], [40.696178, -73.804441], [40.69608, -73.804297], [40.69608, -73.804297], [40.695675, -73.803701], [40.695126, -73.802907], [40.694582, -73.802119], [40.694502, -73.802002], [40.694502, -73.802002], [40.694098, -73.801405], [40.69403, -73.801262], [40.693939, -73.800968], [40.693859, -73.800682], [40.693792, -73.800525], [40.693643, -73.800205], [40.693489, -73.799916], [40.693377, -73.799743], [40.693084, -73.79943], [40.692888, -73.799218], [40.692999, -73.799046], [40.692999, -73.799046], [40.693722, -73.79792], [40.69391, -73.797581], [40.694107, -73.797139], [40.694448, -73.796323], [40.694798, -73.795512], [40.694082, -73.794993], [40.693389, -73.794476]],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#7f8c8d", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_dd070344f289e3b46f6f7d51137508ec);
+        
+    
+            poly_line_96c88cd3c19c43dfa5a07d881eeb0486.bindTooltip(
+                `<div>
+                     Route Q60 Line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_04c82980da66cb7acbd1230037c9fa91 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_b962b58597fe60f6e85da69d4d173bfb = L.circleMarker(
+                [40.76158199999998, -73.963805],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_b300591f7d7b92baff9899cfe99a2d61 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4615573bf7869f29e8b7f67967552e26 = $(`<div id="html_4615573bf7869f29e8b7f67967552e26" style="width: 100.0%; height: 100.0%;">Shelter ID: 1606<br>Location: N/A</div>`)[0];
+                popup_b300591f7d7b92baff9899cfe99a2d61.setContent(html_4615573bf7869f29e8b7f67967552e26);
+            
+        
+
+        circle_marker_b962b58597fe60f6e85da69d4d173bfb.bindPopup(popup_b300591f7d7b92baff9899cfe99a2d61)
+        ;
+
+        
+    
+    
+            circle_marker_b962b58597fe60f6e85da69d4d173bfb.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b0d46da91da0846faf36144f2ab7a3b1 = L.circleMarker(
+                [40.752700999999995, -73.943508],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_6ab2baaed4e03244bafab2c1d71636b9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ab928428d27f98c4e1b84a8ee4001f8 = $(`<div id="html_7ab928428d27f98c4e1b84a8ee4001f8" style="width: 100.0%; height: 100.0%;">Shelter ID: 2220<br>Location: N/A</div>`)[0];
+                popup_6ab2baaed4e03244bafab2c1d71636b9.setContent(html_7ab928428d27f98c4e1b84a8ee4001f8);
+            
+        
+
+        circle_marker_b0d46da91da0846faf36144f2ab7a3b1.bindPopup(popup_6ab2baaed4e03244bafab2c1d71636b9)
+        ;
+
+        
+    
+    
+            circle_marker_b0d46da91da0846faf36144f2ab7a3b1.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_866c4e39247edd8f3603bfee3336d399 = L.circleMarker(
+                [40.74319, -73.915773],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_b4976a4a10b9c67ff10b6cb35c2fb31b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dedcfe94586472d60ac7943932f66e52 = $(`<div id="html_dedcfe94586472d60ac7943932f66e52" style="width: 100.0%; height: 100.0%;">Shelter ID: 2238<br>Location: N/A</div>`)[0];
+                popup_b4976a4a10b9c67ff10b6cb35c2fb31b.setContent(html_dedcfe94586472d60ac7943932f66e52);
+            
+        
+
+        circle_marker_866c4e39247edd8f3603bfee3336d399.bindPopup(popup_b4976a4a10b9c67ff10b6cb35c2fb31b)
+        ;
+
+        
+    
+    
+            circle_marker_866c4e39247edd8f3603bfee3336d399.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_035786293fa925f65754c440237ca856 = L.circleMarker(
+                [40.73395500000001, -73.870763],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_a722d4004c29fc0b4b705cc303d99d0d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_398b4d4b928d4ada194d2856728f21ce = $(`<div id="html_398b4d4b928d4ada194d2856728f21ce" style="width: 100.0%; height: 100.0%;">Shelter ID: 2254<br>Location: N/A</div>`)[0];
+                popup_a722d4004c29fc0b4b705cc303d99d0d.setContent(html_398b4d4b928d4ada194d2856728f21ce);
+            
+        
+
+        circle_marker_035786293fa925f65754c440237ca856.bindPopup(popup_a722d4004c29fc0b4b705cc303d99d0d)
+        ;
+
+        
+    
+    
+            circle_marker_035786293fa925f65754c440237ca856.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_25606852e514853ad67b207822b53f14 = L.circleMarker(
+                [40.72106500000001, -73.844118],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_d7cb5d1dd205b5bd0db14199178656ed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5fff90876f33e1162bc7b5956f188f80 = $(`<div id="html_5fff90876f33e1162bc7b5956f188f80" style="width: 100.0%; height: 100.0%;">Shelter ID: 2286<br>Location: N/A</div>`)[0];
+                popup_d7cb5d1dd205b5bd0db14199178656ed.setContent(html_5fff90876f33e1162bc7b5956f188f80);
+            
+        
+
+        circle_marker_25606852e514853ad67b207822b53f14.bindPopup(popup_d7cb5d1dd205b5bd0db14199178656ed)
+        ;
+
+        
+    
+    
+            circle_marker_25606852e514853ad67b207822b53f14.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4b7497ffb8b0f24db6e397adf25888c5 = L.circleMarker(
+                [40.717386, -73.835801],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_aa678b5c7c9f739a180e1e6a85d3f383 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e206cbfb341df66d3aa5c4de3c8d8adb = $(`<div id="html_e206cbfb341df66d3aa5c4de3c8d8adb" style="width: 100.0%; height: 100.0%;">Shelter ID: 2287<br>Location: N/A</div>`)[0];
+                popup_aa678b5c7c9f739a180e1e6a85d3f383.setContent(html_e206cbfb341df66d3aa5c4de3c8d8adb);
+            
+        
+
+        circle_marker_4b7497ffb8b0f24db6e397adf25888c5.bindPopup(popup_aa678b5c7c9f739a180e1e6a85d3f383)
+        ;
+
+        
+    
+    
+            circle_marker_4b7497ffb8b0f24db6e397adf25888c5.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2714f42a91b3e2cf1df6ef4e71e04b1e = L.circleMarker(
+                [40.73042999999999, -73.862073],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_cdc80e9747d0a7df6a594bd446650809 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_05b8cfe3d7ea55a8e9e67a25e801556d = $(`<div id="html_05b8cfe3d7ea55a8e9e67a25e801556d" style="width: 100.0%; height: 100.0%;">Shelter ID: 2288<br>Location: N/A</div>`)[0];
+                popup_cdc80e9747d0a7df6a594bd446650809.setContent(html_05b8cfe3d7ea55a8e9e67a25e801556d);
+            
+        
+
+        circle_marker_2714f42a91b3e2cf1df6ef4e71e04b1e.bindPopup(popup_cdc80e9747d0a7df6a594bd446650809)
+        ;
+
+        
+    
+    
+            circle_marker_2714f42a91b3e2cf1df6ef4e71e04b1e.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7be6ab0154ef4ba3fe3a726c3aaef40 = L.circleMarker(
+                [40.732316, -73.868065],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_5fb6f382763d2ebf4bd7428ac75b4f92 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ea1ceb6b891cf6d1a1adb52b5748f353 = $(`<div id="html_ea1ceb6b891cf6d1a1adb52b5748f353" style="width: 100.0%; height: 100.0%;">Shelter ID: 2289<br>Location: N/A</div>`)[0];
+                popup_5fb6f382763d2ebf4bd7428ac75b4f92.setContent(html_ea1ceb6b891cf6d1a1adb52b5748f353);
+            
+        
+
+        circle_marker_e7be6ab0154ef4ba3fe3a726c3aaef40.bindPopup(popup_5fb6f382763d2ebf4bd7428ac75b4f92)
+        ;
+
+        
+    
+    
+            circle_marker_e7be6ab0154ef4ba3fe3a726c3aaef40.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_16f030fb80959b752a454acb0e49b866 = L.circleMarker(
+                [40.72972300000001, -73.862029],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_d17bc9180edb2a931724148776ed6277 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_09dc18f2af2d4182ab20196be2d04e02 = $(`<div id="html_09dc18f2af2d4182ab20196be2d04e02" style="width: 100.0%; height: 100.0%;">Shelter ID: 2290<br>Location: N/A</div>`)[0];
+                popup_d17bc9180edb2a931724148776ed6277.setContent(html_09dc18f2af2d4182ab20196be2d04e02);
+            
+        
+
+        circle_marker_16f030fb80959b752a454acb0e49b866.bindPopup(popup_d17bc9180edb2a931724148776ed6277)
+        ;
+
+        
+    
+    
+            circle_marker_16f030fb80959b752a454acb0e49b866.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_30ad559bc4e4b6f4889b286460f421cb = L.circleMarker(
+                [40.72823299999999, -73.857944],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_6b671d8c173ae3061c026eca281c900e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9dd0738d0765a12eb9b83ae1199c4d3c = $(`<div id="html_9dd0738d0765a12eb9b83ae1199c4d3c" style="width: 100.0%; height: 100.0%;">Shelter ID: 2291<br>Location: N/A</div>`)[0];
+                popup_6b671d8c173ae3061c026eca281c900e.setContent(html_9dd0738d0765a12eb9b83ae1199c4d3c);
+            
+        
+
+        circle_marker_30ad559bc4e4b6f4889b286460f421cb.bindPopup(popup_6b671d8c173ae3061c026eca281c900e)
+        ;
+
+        
+    
+    
+            circle_marker_30ad559bc4e4b6f4889b286460f421cb.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be4fd8bcb22da14999583ea4d85697a8 = L.circleMarker(
+                [40.726669999999984, -73.853644],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_4ea6882db8d4f9d1a94823a997fea58e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_122ccaa85ef2eb4f54c6f89a09347802 = $(`<div id="html_122ccaa85ef2eb4f54c6f89a09347802" style="width: 100.0%; height: 100.0%;">Shelter ID: 2292<br>Location: N/A</div>`)[0];
+                popup_4ea6882db8d4f9d1a94823a997fea58e.setContent(html_122ccaa85ef2eb4f54c6f89a09347802);
+            
+        
+
+        circle_marker_be4fd8bcb22da14999583ea4d85697a8.bindPopup(popup_4ea6882db8d4f9d1a94823a997fea58e)
+        ;
+
+        
+    
+    
+            circle_marker_be4fd8bcb22da14999583ea4d85697a8.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d218953f7c34bb937383943d570ad016 = L.circleMarker(
+                [40.715788, -73.83356500000001],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_9e790fbdf818470c4b14ff530fb58c39 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8212d9e63f3e7b58e7c76e2212bf3a31 = $(`<div id="html_8212d9e63f3e7b58e7c76e2212bf3a31" style="width: 100.0%; height: 100.0%;">Shelter ID: 2293<br>Location: N/A</div>`)[0];
+                popup_9e790fbdf818470c4b14ff530fb58c39.setContent(html_8212d9e63f3e7b58e7c76e2212bf3a31);
+            
+        
+
+        circle_marker_d218953f7c34bb937383943d570ad016.bindPopup(popup_9e790fbdf818470c4b14ff530fb58c39)
+        ;
+
+        
+    
+    
+            circle_marker_d218953f7c34bb937383943d570ad016.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c40ac40fcdaddd64cdba2d419d8d43f = L.circleMarker(
+                [40.729613, -73.862548],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_e08f8a18fec454c602a32bfe70e63078 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5abf6dc7cc0d8cdfbbffe1eeb3f525fd = $(`<div id="html_5abf6dc7cc0d8cdfbbffe1eeb3f525fd" style="width: 100.0%; height: 100.0%;">Shelter ID: 2294<br>Location: N/A</div>`)[0];
+                popup_e08f8a18fec454c602a32bfe70e63078.setContent(html_5abf6dc7cc0d8cdfbbffe1eeb3f525fd);
+            
+        
+
+        circle_marker_0c40ac40fcdaddd64cdba2d419d8d43f.bindPopup(popup_e08f8a18fec454c602a32bfe70e63078)
+        ;
+
+        
+    
+    
+            circle_marker_0c40ac40fcdaddd64cdba2d419d8d43f.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6bc0f7025229b60dc4bba80409d8995c = L.circleMarker(
+                [40.730157000000005, -73.861075],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_43f85bcf4c122730782644998b5cd1bb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f1dd832c7b3998442211cf9c2d091dd = $(`<div id="html_1f1dd832c7b3998442211cf9c2d091dd" style="width: 100.0%; height: 100.0%;">Shelter ID: 2295<br>Location: N/A</div>`)[0];
+                popup_43f85bcf4c122730782644998b5cd1bb.setContent(html_1f1dd832c7b3998442211cf9c2d091dd);
+            
+        
+
+        circle_marker_6bc0f7025229b60dc4bba80409d8995c.bindPopup(popup_43f85bcf4c122730782644998b5cd1bb)
+        ;
+
+        
+    
+    
+            circle_marker_6bc0f7025229b60dc4bba80409d8995c.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a16d83b315faa6e955b3c6e7feb14f11 = L.circleMarker(
+                [40.729580999999996, -73.862798],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_2e7f0ae4c601cd27de6e8b3a77d5e021 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d884efa863d0a50d5892f76be6825ad4 = $(`<div id="html_d884efa863d0a50d5892f76be6825ad4" style="width: 100.0%; height: 100.0%;">Shelter ID: 2296<br>Location: N/A</div>`)[0];
+                popup_2e7f0ae4c601cd27de6e8b3a77d5e021.setContent(html_d884efa863d0a50d5892f76be6825ad4);
+            
+        
+
+        circle_marker_a16d83b315faa6e955b3c6e7feb14f11.bindPopup(popup_2e7f0ae4c601cd27de6e8b3a77d5e021)
+        ;
+
+        
+    
+    
+            circle_marker_a16d83b315faa6e955b3c6e7feb14f11.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_41232061c98e92030655adab481fff05 = L.circleMarker(
+                [40.72471199999999, -73.84971],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_7b9434c215e7207ba8927e0e70b1ca1f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ff00e87bdbe6a140a520c7dc3b9ec7f = $(`<div id="html_7ff00e87bdbe6a140a520c7dc3b9ec7f" style="width: 100.0%; height: 100.0%;">Shelter ID: 2323<br>Location: N/A</div>`)[0];
+                popup_7b9434c215e7207ba8927e0e70b1ca1f.setContent(html_7ff00e87bdbe6a140a520c7dc3b9ec7f);
+            
+        
+
+        circle_marker_41232061c98e92030655adab481fff05.bindPopup(popup_7b9434c215e7207ba8927e0e70b1ca1f)
+        ;
+
+        
+    
+    
+            circle_marker_41232061c98e92030655adab481fff05.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_234158d548c5f9073d60362e6915d9dd = L.circleMarker(
+                [40.72103499999999, -73.84369100000002],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_ba8271683a3796b07871689297768391 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2259d4c7e1d1cc00f35ce6bcae7dc5cf = $(`<div id="html_2259d4c7e1d1cc00f35ce6bcae7dc5cf" style="width: 100.0%; height: 100.0%;">Shelter ID: 2324<br>Location: N/A</div>`)[0];
+                popup_ba8271683a3796b07871689297768391.setContent(html_2259d4c7e1d1cc00f35ce6bcae7dc5cf);
+            
+        
+
+        circle_marker_234158d548c5f9073d60362e6915d9dd.bindPopup(popup_ba8271683a3796b07871689297768391)
+        ;
+
+        
+    
+    
+            circle_marker_234158d548c5f9073d60362e6915d9dd.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a728b32ff6655f85edac5f1e7fa2ce0 = L.circleMarker(
+                [40.732803, -73.870998],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_318aefda2b57c09fe713cc8f91ae9217 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f261ab9bfc37afc2c21fb05c2c89030d = $(`<div id="html_f261ab9bfc37afc2c21fb05c2c89030d" style="width: 100.0%; height: 100.0%;">Shelter ID: 2330<br>Location: N/A</div>`)[0];
+                popup_318aefda2b57c09fe713cc8f91ae9217.setContent(html_f261ab9bfc37afc2c21fb05c2c89030d);
+            
+        
+
+        circle_marker_3a728b32ff6655f85edac5f1e7fa2ce0.bindPopup(popup_318aefda2b57c09fe713cc8f91ae9217)
+        ;
+
+        
+    
+    
+            circle_marker_3a728b32ff6655f85edac5f1e7fa2ce0.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f1732ec9399622a5a733b97f8b539137 = L.circleMarker(
+                [40.743488000000006, -73.91761],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_22723dbc40e8d79938be375e3bd93515 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a35833907634b6e0a8a117789ae5fc3f = $(`<div id="html_a35833907634b6e0a8a117789ae5fc3f" style="width: 100.0%; height: 100.0%;">Shelter ID: 2346<br>Location: N/A</div>`)[0];
+                popup_22723dbc40e8d79938be375e3bd93515.setContent(html_a35833907634b6e0a8a117789ae5fc3f);
+            
+        
+
+        circle_marker_f1732ec9399622a5a733b97f8b539137.bindPopup(popup_22723dbc40e8d79938be375e3bd93515)
+        ;
+
+        
+    
+    
+            circle_marker_f1732ec9399622a5a733b97f8b539137.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c0ac693cd818295432ff036b2f8b8b19 = L.circleMarker(
+                [40.701299000000006, -73.808029],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_8039f5ae33a51be90e6f589404f87552 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f4d39b8075675aa4f842c058197f1ac = $(`<div id="html_3f4d39b8075675aa4f842c058197f1ac" style="width: 100.0%; height: 100.0%;">Shelter ID: 2369<br>Location: N/A</div>`)[0];
+                popup_8039f5ae33a51be90e6f589404f87552.setContent(html_3f4d39b8075675aa4f842c058197f1ac);
+            
+        
+
+        circle_marker_c0ac693cd818295432ff036b2f8b8b19.bindPopup(popup_8039f5ae33a51be90e6f589404f87552)
+        ;
+
+        
+    
+    
+            circle_marker_c0ac693cd818295432ff036b2f8b8b19.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_487880be3a432a9e130b4bfed30e247e = L.circleMarker(
+                [40.701985, -73.808084],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_37e5851b66faed485ef8b426f9a6afae = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a9e79664fa72d35bef39139ee65b8638 = $(`<div id="html_a9e79664fa72d35bef39139ee65b8638" style="width: 100.0%; height: 100.0%;">Shelter ID: 2370<br>Location: N/A</div>`)[0];
+                popup_37e5851b66faed485ef8b426f9a6afae.setContent(html_a9e79664fa72d35bef39139ee65b8638);
+            
+        
+
+        circle_marker_487880be3a432a9e130b4bfed30e247e.bindPopup(popup_37e5851b66faed485ef8b426f9a6afae)
+        ;
+
+        
+    
+    
+            circle_marker_487880be3a432a9e130b4bfed30e247e.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a61402bd6388a891c125736c94ec37e7 = L.circleMarker(
+                [40.70146299999998, -73.808071],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_0835374891a6fbb617287880b5bfb8bd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a63d3e4f618f148ccb637e259593d0e3 = $(`<div id="html_a63d3e4f618f148ccb637e259593d0e3" style="width: 100.0%; height: 100.0%;">Shelter ID: 2371<br>Location: N/A</div>`)[0];
+                popup_0835374891a6fbb617287880b5bfb8bd.setContent(html_a63d3e4f618f148ccb637e259593d0e3);
+            
+        
+
+        circle_marker_a61402bd6388a891c125736c94ec37e7.bindPopup(popup_0835374891a6fbb617287880b5bfb8bd)
+        ;
+
+        
+    
+    
+            circle_marker_a61402bd6388a891c125736c94ec37e7.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53bfdc68178800180b11c71f85431334 = L.circleMarker(
+                [40.70804, -73.817599],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_4dc303a018c07d4e0c65dc636d09246e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_23fbf408410f55252b58c29fc3dd6a28 = $(`<div id="html_23fbf408410f55252b58c29fc3dd6a28" style="width: 100.0%; height: 100.0%;">Shelter ID: 2396<br>Location: N/A</div>`)[0];
+                popup_4dc303a018c07d4e0c65dc636d09246e.setContent(html_23fbf408410f55252b58c29fc3dd6a28);
+            
+        
+
+        circle_marker_53bfdc68178800180b11c71f85431334.bindPopup(popup_4dc303a018c07d4e0c65dc636d09246e)
+        ;
+
+        
+    
+    
+            circle_marker_53bfdc68178800180b11c71f85431334.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_40b1d8f5b6b0c6185294c044183b4b2a = L.circleMarker(
+                [40.737188, -73.87752],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_e4098f900b80cca7d25e517d63e8fbc7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d148296893196f2cc1552ce49ae6cb2f = $(`<div id="html_d148296893196f2cc1552ce49ae6cb2f" style="width: 100.0%; height: 100.0%;">Shelter ID: 2420<br>Location: N/A</div>`)[0];
+                popup_e4098f900b80cca7d25e517d63e8fbc7.setContent(html_d148296893196f2cc1552ce49ae6cb2f);
+            
+        
+
+        circle_marker_40b1d8f5b6b0c6185294c044183b4b2a.bindPopup(popup_e4098f900b80cca7d25e517d63e8fbc7)
+        ;
+
+        
+    
+    
+            circle_marker_40b1d8f5b6b0c6185294c044183b4b2a.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d028ed257ad569b1258ecc5dc9693bdc = L.circleMarker(
+                [40.71406399999999, -73.829947],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_6861cee9d05bf500fcc1dcd454170b23 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f4a98ff85c145656a027cc8680049ad9 = $(`<div id="html_f4a98ff85c145656a027cc8680049ad9" style="width: 100.0%; height: 100.0%;">Shelter ID: 2473<br>Location: N/A</div>`)[0];
+                popup_6861cee9d05bf500fcc1dcd454170b23.setContent(html_f4a98ff85c145656a027cc8680049ad9);
+            
+        
+
+        circle_marker_d028ed257ad569b1258ecc5dc9693bdc.bindPopup(popup_6861cee9d05bf500fcc1dcd454170b23)
+        ;
+
+        
+    
+    
+            circle_marker_d028ed257ad569b1258ecc5dc9693bdc.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c7f5b3392c914c4c15f927f2a4e781e = L.circleMarker(
+                [40.720205, -73.841819],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_7a0bda27a1ce97d0a73a5fe3aed98ee5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_060242341cdc8287d97f208d1b86ac5e = $(`<div id="html_060242341cdc8287d97f208d1b86ac5e" style="width: 100.0%; height: 100.0%;">Shelter ID: 2501<br>Location: N/A</div>`)[0];
+                popup_7a0bda27a1ce97d0a73a5fe3aed98ee5.setContent(html_060242341cdc8287d97f208d1b86ac5e);
+            
+        
+
+        circle_marker_0c7f5b3392c914c4c15f927f2a4e781e.bindPopup(popup_7a0bda27a1ce97d0a73a5fe3aed98ee5)
+        ;
+
+        
+    
+    
+            circle_marker_0c7f5b3392c914c4c15f927f2a4e781e.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f00d88913784b8397e150b6434c15a0 = L.circleMarker(
+                [40.694714, -73.802042],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_c64068be194878c65ec417a28e4d3689 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d124233e46fe84714e62cfd36ebb7322 = $(`<div id="html_d124233e46fe84714e62cfd36ebb7322" style="width: 100.0%; height: 100.0%;">Shelter ID: 2508<br>Location: N/A</div>`)[0];
+                popup_c64068be194878c65ec417a28e4d3689.setContent(html_d124233e46fe84714e62cfd36ebb7322);
+            
+        
+
+        circle_marker_2f00d88913784b8397e150b6434c15a0.bindPopup(popup_c64068be194878c65ec417a28e4d3689)
+        ;
+
+        
+    
+    
+            circle_marker_2f00d88913784b8397e150b6434c15a0.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2cc64702ae10ae68c50a863acbd8d6ad = L.circleMarker(
+                [40.742876, -73.918374],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_fa84d27cbf6c903deb6dae9a719eb885 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_20beaf280af39878eff95839b016dab1 = $(`<div id="html_20beaf280af39878eff95839b016dab1" style="width: 100.0%; height: 100.0%;">Shelter ID: 2515<br>Location: N/A</div>`)[0];
+                popup_fa84d27cbf6c903deb6dae9a719eb885.setContent(html_20beaf280af39878eff95839b016dab1);
+            
+        
+
+        circle_marker_2cc64702ae10ae68c50a863acbd8d6ad.bindPopup(popup_fa84d27cbf6c903deb6dae9a719eb885)
+        ;
+
+        
+    
+    
+            circle_marker_2cc64702ae10ae68c50a863acbd8d6ad.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c73635a2fd5b6749b70b5866b10228c4 = L.circleMarker(
+                [40.742212, -73.912698],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_14af7ae39fcee499ed7a65dd152470c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dcdfd472c72574fae2a6799b1e1c7d6e = $(`<div id="html_dcdfd472c72574fae2a6799b1e1c7d6e" style="width: 100.0%; height: 100.0%;">Shelter ID: 2522<br>Location: N/A</div>`)[0];
+                popup_14af7ae39fcee499ed7a65dd152470c5.setContent(html_dcdfd472c72574fae2a6799b1e1c7d6e);
+            
+        
+
+        circle_marker_c73635a2fd5b6749b70b5866b10228c4.bindPopup(popup_14af7ae39fcee499ed7a65dd152470c5)
+        ;
+
+        
+    
+    
+            circle_marker_c73635a2fd5b6749b70b5866b10228c4.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b5d7840fd058b0e03909d7b92d72643 = L.circleMarker(
+                [40.73633099999999, -73.877469],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_8ed617e8881e3f7fa42da96f36ec78cc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_494d70b79b93079a65bd2ed3c14428d0 = $(`<div id="html_494d70b79b93079a65bd2ed3c14428d0" style="width: 100.0%; height: 100.0%;">Shelter ID: 2548<br>Location: N/A</div>`)[0];
+                popup_8ed617e8881e3f7fa42da96f36ec78cc.setContent(html_494d70b79b93079a65bd2ed3c14428d0);
+            
+        
+
+        circle_marker_2b5d7840fd058b0e03909d7b92d72643.bindPopup(popup_8ed617e8881e3f7fa42da96f36ec78cc)
+        ;
+
+        
+    
+    
+            circle_marker_2b5d7840fd058b0e03909d7b92d72643.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf82e7a2683e47e0d67c137bd7c89345 = L.circleMarker(
+                [40.732765, -73.871017],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_8ed2f3a637a620669a95304e8ac6cd98 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_10d85ba83eeebbafc8e95e7f08f20a5e = $(`<div id="html_10d85ba83eeebbafc8e95e7f08f20a5e" style="width: 100.0%; height: 100.0%;">Shelter ID: 2576<br>Location: N/A</div>`)[0];
+                popup_8ed2f3a637a620669a95304e8ac6cd98.setContent(html_10d85ba83eeebbafc8e95e7f08f20a5e);
+            
+        
+
+        circle_marker_cf82e7a2683e47e0d67c137bd7c89345.bindPopup(popup_8ed2f3a637a620669a95304e8ac6cd98)
+        ;
+
+        
+    
+    
+            circle_marker_cf82e7a2683e47e0d67c137bd7c89345.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1915e4e719a2b4ee53fb2a38486971a3 = L.circleMarker(
+                [40.73075, -73.862682],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_877d4bc9e769f8ab518c15285762f206 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2beab14e1cd630c92873dcf1f35d32ad = $(`<div id="html_2beab14e1cd630c92873dcf1f35d32ad" style="width: 100.0%; height: 100.0%;">Shelter ID: 2606<br>Location: N/A</div>`)[0];
+                popup_877d4bc9e769f8ab518c15285762f206.setContent(html_2beab14e1cd630c92873dcf1f35d32ad);
+            
+        
+
+        circle_marker_1915e4e719a2b4ee53fb2a38486971a3.bindPopup(popup_877d4bc9e769f8ab518c15285762f206)
+        ;
+
+        
+    
+    
+            circle_marker_1915e4e719a2b4ee53fb2a38486971a3.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d726e0fd50da66129a2fe3eaf80c9229 = L.circleMarker(
+                [40.71747899999998, -73.834927],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_25c925bfdf5f7a3ebc5cfa163590bceb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_35e2f1ba030ce3d69cf24a9d9803766e = $(`<div id="html_35e2f1ba030ce3d69cf24a9d9803766e" style="width: 100.0%; height: 100.0%;">Shelter ID: 2607<br>Location: N/A</div>`)[0];
+                popup_25c925bfdf5f7a3ebc5cfa163590bceb.setContent(html_35e2f1ba030ce3d69cf24a9d9803766e);
+            
+        
+
+        circle_marker_d726e0fd50da66129a2fe3eaf80c9229.bindPopup(popup_25c925bfdf5f7a3ebc5cfa163590bceb)
+        ;
+
+        
+    
+    
+            circle_marker_d726e0fd50da66129a2fe3eaf80c9229.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f382daa4325bdf393e278a5381b1c5e = L.circleMarker(
+                [40.721025999999995, -73.844344],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_6117e6cdb6f41f50a27c52b9250089f5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_928ff3720e16e6be060f40cfacc06665 = $(`<div id="html_928ff3720e16e6be060f40cfacc06665" style="width: 100.0%; height: 100.0%;">Shelter ID: 2608<br>Location: N/A</div>`)[0];
+                popup_6117e6cdb6f41f50a27c52b9250089f5.setContent(html_928ff3720e16e6be060f40cfacc06665);
+            
+        
+
+        circle_marker_0f382daa4325bdf393e278a5381b1c5e.bindPopup(popup_6117e6cdb6f41f50a27c52b9250089f5)
+        ;
+
+        
+    
+    
+            circle_marker_0f382daa4325bdf393e278a5381b1c5e.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c60d4602d81c49c9f5bb72983c785314 = L.circleMarker(
+                [40.71300000000001, -73.827395],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_225b2c33dfe58f2d18d11c199b16da8d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1d3475482802de3b3476fad5f5414ef9 = $(`<div id="html_1d3475482802de3b3476fad5f5414ef9" style="width: 100.0%; height: 100.0%;">Shelter ID: 2624<br>Location: N/A</div>`)[0];
+                popup_225b2c33dfe58f2d18d11c199b16da8d.setContent(html_1d3475482802de3b3476fad5f5414ef9);
+            
+        
+
+        circle_marker_c60d4602d81c49c9f5bb72983c785314.bindPopup(popup_225b2c33dfe58f2d18d11c199b16da8d)
+        ;
+
+        
+    
+    
+            circle_marker_c60d4602d81c49c9f5bb72983c785314.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_28ce9a7eda79e05a03a794f16294d9e1 = L.circleMarker(
+                [40.714531999999984, -73.831923],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_ed448baef0182ecb5220c09ff8fdd25a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_51cc4a61f051d550e23321d800742d48 = $(`<div id="html_51cc4a61f051d550e23321d800742d48" style="width: 100.0%; height: 100.0%;">Shelter ID: 2628<br>Location: N/A</div>`)[0];
+                popup_ed448baef0182ecb5220c09ff8fdd25a.setContent(html_51cc4a61f051d550e23321d800742d48);
+            
+        
+
+        circle_marker_28ce9a7eda79e05a03a794f16294d9e1.bindPopup(popup_ed448baef0182ecb5220c09ff8fdd25a)
+        ;
+
+        
+    
+    
+            circle_marker_28ce9a7eda79e05a03a794f16294d9e1.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c606e70c1fcc294aa300c94041ac835e = L.circleMarker(
+                [40.713513999999996, -73.830135],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_3226e71d1323d042bb0db1c54eb91994 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a35e53d2c31c79aad0cefda3d63c54a7 = $(`<div id="html_a35e53d2c31c79aad0cefda3d63c54a7" style="width: 100.0%; height: 100.0%;">Shelter ID: 2641<br>Location: N/A</div>`)[0];
+                popup_3226e71d1323d042bb0db1c54eb91994.setContent(html_a35e53d2c31c79aad0cefda3d63c54a7);
+            
+        
+
+        circle_marker_c606e70c1fcc294aa300c94041ac835e.bindPopup(popup_3226e71d1323d042bb0db1c54eb91994)
+        ;
+
+        
+    
+    
+            circle_marker_c606e70c1fcc294aa300c94041ac835e.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4b35e0b21b4ba04f2ebf3e0e8eef55c8 = L.circleMarker(
+                [40.741556, -73.902763],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_0015981b4b4b7c63b0283bd0df20f70f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2d022b49ccdc0d56bf74cee00395dac0 = $(`<div id="html_2d022b49ccdc0d56bf74cee00395dac0" style="width: 100.0%; height: 100.0%;">Shelter ID: 2656<br>Location: N/A</div>`)[0];
+                popup_0015981b4b4b7c63b0283bd0df20f70f.setContent(html_2d022b49ccdc0d56bf74cee00395dac0);
+            
+        
+
+        circle_marker_4b35e0b21b4ba04f2ebf3e0e8eef55c8.bindPopup(popup_0015981b4b4b7c63b0283bd0df20f70f)
+        ;
+
+        
+    
+    
+            circle_marker_4b35e0b21b4ba04f2ebf3e0e8eef55c8.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6837bb1f12b36a9713467a8fab0bdf1d = L.circleMarker(
+                [40.741296999999996, -73.90487100000001],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_b3e070e66f196eec48bd77008b894dcc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_11e72283f1fe197e8943e411d138a375 = $(`<div id="html_11e72283f1fe197e8943e411d138a375" style="width: 100.0%; height: 100.0%;">Shelter ID: 2660<br>Location: N/A</div>`)[0];
+                popup_b3e070e66f196eec48bd77008b894dcc.setContent(html_11e72283f1fe197e8943e411d138a375);
+            
+        
+
+        circle_marker_6837bb1f12b36a9713467a8fab0bdf1d.bindPopup(popup_b3e070e66f196eec48bd77008b894dcc)
+        ;
+
+        
+    
+    
+            circle_marker_6837bb1f12b36a9713467a8fab0bdf1d.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e0e5d86080fcf802ec25762df18c7d44 = L.circleMarker(
+                [40.74473699999999, -73.930094],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_ea92d89d74e316a99b02a4c684bceaae = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_634a03bc9aa159d8424f6d3ab1306876 = $(`<div id="html_634a03bc9aa159d8424f6d3ab1306876" style="width: 100.0%; height: 100.0%;">Shelter ID: 2661<br>Location: N/A</div>`)[0];
+                popup_ea92d89d74e316a99b02a4c684bceaae.setContent(html_634a03bc9aa159d8424f6d3ab1306876);
+            
+        
+
+        circle_marker_e0e5d86080fcf802ec25762df18c7d44.bindPopup(popup_ea92d89d74e316a99b02a4c684bceaae)
+        ;
+
+        
+    
+    
+            circle_marker_e0e5d86080fcf802ec25762df18c7d44.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c43ee3420e2cc58a1929976ecf2d5b4 = L.circleMarker(
+                [40.743555, -73.919909],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_693b515be4d19bb392fc4f99fbb3a537 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b11efe6bcdbe19901f76cf22aa425582 = $(`<div id="html_b11efe6bcdbe19901f76cf22aa425582" style="width: 100.0%; height: 100.0%;">Shelter ID: 2663<br>Location: N/A</div>`)[0];
+                popup_693b515be4d19bb392fc4f99fbb3a537.setContent(html_b11efe6bcdbe19901f76cf22aa425582);
+            
+        
+
+        circle_marker_6c43ee3420e2cc58a1929976ecf2d5b4.bindPopup(popup_693b515be4d19bb392fc4f99fbb3a537)
+        ;
+
+        
+    
+    
+            circle_marker_6c43ee3420e2cc58a1929976ecf2d5b4.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ff74fdb3ff719e8ff50bdcef61bc80f9 = L.circleMarker(
+                [40.744413, -73.927289],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_352a283bec570cecb79f4f1d718fb4a3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_be8950bb176ca19d5d0155d94e51beef = $(`<div id="html_be8950bb176ca19d5d0155d94e51beef" style="width: 100.0%; height: 100.0%;">Shelter ID: 2682<br>Location: N/A</div>`)[0];
+                popup_352a283bec570cecb79f4f1d718fb4a3.setContent(html_be8950bb176ca19d5d0155d94e51beef);
+            
+        
+
+        circle_marker_ff74fdb3ff719e8ff50bdcef61bc80f9.bindPopup(popup_352a283bec570cecb79f4f1d718fb4a3)
+        ;
+
+        
+    
+    
+            circle_marker_ff74fdb3ff719e8ff50bdcef61bc80f9.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8edbfe8ecda59a46436b5a88d069a62e = L.circleMarker(
+                [40.741806000000004, -73.904867],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_87beac22fba2829cf7975df1b22bf433 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3ba17796041c96750fc198c8b8778e1b = $(`<div id="html_3ba17796041c96750fc198c8b8778e1b" style="width: 100.0%; height: 100.0%;">Shelter ID: 2683<br>Location: N/A</div>`)[0];
+                popup_87beac22fba2829cf7975df1b22bf433.setContent(html_3ba17796041c96750fc198c8b8778e1b);
+            
+        
+
+        circle_marker_8edbfe8ecda59a46436b5a88d069a62e.bindPopup(popup_87beac22fba2829cf7975df1b22bf433)
+        ;
+
+        
+    
+    
+            circle_marker_8edbfe8ecda59a46436b5a88d069a62e.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b1f1dc636f02ce6b5229630b67e5a12a = L.circleMarker(
+                [40.744951999999984, -73.931977],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_cb8b1d91647376cfc6de86bfb33f5d4d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f111722f14e68e28c12de7257a76813 = $(`<div id="html_1f111722f14e68e28c12de7257a76813" style="width: 100.0%; height: 100.0%;">Shelter ID: 2696<br>Location: N/A</div>`)[0];
+                popup_cb8b1d91647376cfc6de86bfb33f5d4d.setContent(html_1f111722f14e68e28c12de7257a76813);
+            
+        
+
+        circle_marker_b1f1dc636f02ce6b5229630b67e5a12a.bindPopup(popup_cb8b1d91647376cfc6de86bfb33f5d4d)
+        ;
+
+        
+    
+    
+            circle_marker_b1f1dc636f02ce6b5229630b67e5a12a.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ee9a6edd5b801086b4a265c9450edc5 = L.circleMarker(
+                [40.743978999999996, -73.923578],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_2ca6095869cdde103f6a3c915e9a9352 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b25a4320894ea3928a08e7c9a4c6af31 = $(`<div id="html_b25a4320894ea3928a08e7c9a4c6af31" style="width: 100.0%; height: 100.0%;">Shelter ID: 2697<br>Location: N/A</div>`)[0];
+                popup_2ca6095869cdde103f6a3c915e9a9352.setContent(html_b25a4320894ea3928a08e7c9a4c6af31);
+            
+        
+
+        circle_marker_4ee9a6edd5b801086b4a265c9450edc5.bindPopup(popup_2ca6095869cdde103f6a3c915e9a9352)
+        ;
+
+        
+    
+    
+            circle_marker_4ee9a6edd5b801086b4a265c9450edc5.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_474e145f258d121d6b64942d224516f9 = L.circleMarker(
+                [40.751673, -73.943393],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_4fd590a5b72abbcf683653c6adb205fa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d49a972eb0efd4a0477a0cf79da33875 = $(`<div id="html_d49a972eb0efd4a0477a0cf79da33875" style="width: 100.0%; height: 100.0%;">Shelter ID: 2726<br>Location: N/A</div>`)[0];
+                popup_4fd590a5b72abbcf683653c6adb205fa.setContent(html_d49a972eb0efd4a0477a0cf79da33875);
+            
+        
+
+        circle_marker_474e145f258d121d6b64942d224516f9.bindPopup(popup_4fd590a5b72abbcf683653c6adb205fa)
+        ;
+
+        
+    
+    
+            circle_marker_474e145f258d121d6b64942d224516f9.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ad1d581bce60f956fe11932e6c1f70c = L.circleMarker(
+                [40.739324999999994, -73.88951],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_56a791f50094135432fc858ad34ed2e9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6e51fde5d575f6bff63f513f966a8133 = $(`<div id="html_6e51fde5d575f6bff63f513f966a8133" style="width: 100.0%; height: 100.0%;">Shelter ID: 2727<br>Location: N/A</div>`)[0];
+                popup_56a791f50094135432fc858ad34ed2e9.setContent(html_6e51fde5d575f6bff63f513f966a8133);
+            
+        
+
+        circle_marker_3ad1d581bce60f956fe11932e6c1f70c.bindPopup(popup_56a791f50094135432fc858ad34ed2e9)
+        ;
+
+        
+    
+    
+            circle_marker_3ad1d581bce60f956fe11932e6c1f70c.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59b31d8582e00d45223b90c4c802fba1 = L.circleMarker(
+                [40.73750299999999, -73.88256200000001],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_fdb73c615ff9e61b6caf64bef6228e73 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_76dd68b671b4fa5c1102411fdb089331 = $(`<div id="html_76dd68b671b4fa5c1102411fdb089331" style="width: 100.0%; height: 100.0%;">Shelter ID: 2728<br>Location: N/A</div>`)[0];
+                popup_fdb73c615ff9e61b6caf64bef6228e73.setContent(html_76dd68b671b4fa5c1102411fdb089331);
+            
+        
+
+        circle_marker_59b31d8582e00d45223b90c4c802fba1.bindPopup(popup_fdb73c615ff9e61b6caf64bef6228e73)
+        ;
+
+        
+    
+    
+            circle_marker_59b31d8582e00d45223b90c4c802fba1.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e93ac47858be25da8dd28c2a4a336b98 = L.circleMarker(
+                [40.70735799999999, -73.817634],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_f024ac6c45925e0eba3f55b0344ad5bb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c0724472d4a2576abdc4604d42d4acc = $(`<div id="html_5c0724472d4a2576abdc4604d42d4acc" style="width: 100.0%; height: 100.0%;">Shelter ID: 2764<br>Location: N/A</div>`)[0];
+                popup_f024ac6c45925e0eba3f55b0344ad5bb.setContent(html_5c0724472d4a2576abdc4604d42d4acc);
+            
+        
+
+        circle_marker_e93ac47858be25da8dd28c2a4a336b98.bindPopup(popup_f024ac6c45925e0eba3f55b0344ad5bb)
+        ;
+
+        
+    
+    
+            circle_marker_e93ac47858be25da8dd28c2a4a336b98.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a7751d5ee26934551fac07d8e994441c = L.circleMarker(
+                [40.744166, -73.929523],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_b1b28a462170c1ba192760df9f200676 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7d1670db5efdf6a494b185e2135f54da = $(`<div id="html_7d1670db5efdf6a494b185e2135f54da" style="width: 100.0%; height: 100.0%;">Shelter ID: 2765<br>Location: N/A</div>`)[0];
+                popup_b1b28a462170c1ba192760df9f200676.setContent(html_7d1670db5efdf6a494b185e2135f54da);
+            
+        
+
+        circle_marker_a7751d5ee26934551fac07d8e994441c.bindPopup(popup_b1b28a462170c1ba192760df9f200676)
+        ;
+
+        
+    
+    
+            circle_marker_a7751d5ee26934551fac07d8e994441c.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_83154024ede4077b8e8207171e1105ab = L.circleMarker(
+                [40.743418999999996, -73.923041],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_48f04bc1beb72839562f1e2030d31149 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_518759ac0bba34806cffb21beddd924c = $(`<div id="html_518759ac0bba34806cffb21beddd924c" style="width: 100.0%; height: 100.0%;">Shelter ID: 2766<br>Location: N/A</div>`)[0];
+                popup_48f04bc1beb72839562f1e2030d31149.setContent(html_518759ac0bba34806cffb21beddd924c);
+            
+        
+
+        circle_marker_83154024ede4077b8e8207171e1105ab.bindPopup(popup_48f04bc1beb72839562f1e2030d31149)
+        ;
+
+        
+    
+    
+            circle_marker_83154024ede4077b8e8207171e1105ab.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e47b8c5f35da90920b39860082ab576 = L.circleMarker(
+                [40.742657, -73.916486],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_6681088c95e65c0f8df722e08453bf8f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b25fcc58dfbeebac31d6158d76d10d1f = $(`<div id="html_b25fcc58dfbeebac31d6158d76d10d1f" style="width: 100.0%; height: 100.0%;">Shelter ID: 2767<br>Location: N/A</div>`)[0];
+                popup_6681088c95e65c0f8df722e08453bf8f.setContent(html_b25fcc58dfbeebac31d6158d76d10d1f);
+            
+        
+
+        circle_marker_8e47b8c5f35da90920b39860082ab576.bindPopup(popup_6681088c95e65c0f8df722e08453bf8f)
+        ;
+
+        
+    
+    
+            circle_marker_8e47b8c5f35da90920b39860082ab576.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_39b9292af6bca3e8b21d736e8c566ead = L.circleMarker(
+                [40.74098000000001, -73.902157],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_55ef54ee138ebfd52ec641d928cdea6e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_52772dfca07de96375bb90b61d501cc1 = $(`<div id="html_52772dfca07de96375bb90b61d501cc1" style="width: 100.0%; height: 100.0%;">Shelter ID: 2772<br>Location: N/A</div>`)[0];
+                popup_55ef54ee138ebfd52ec641d928cdea6e.setContent(html_52772dfca07de96375bb90b61d501cc1);
+            
+        
+
+        circle_marker_39b9292af6bca3e8b21d736e8c566ead.bindPopup(popup_55ef54ee138ebfd52ec641d928cdea6e)
+        ;
+
+        
+    
+    
+            circle_marker_39b9292af6bca3e8b21d736e8c566ead.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d17e15719c1bdb9c66ab8c338473beb7 = L.circleMarker(
+                [40.72890700000001, -73.858261],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_036a9c6a606d7b9e069811e7a2e333a5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_318d5c3fe54a662097a65adb7b17ef50 = $(`<div id="html_318d5c3fe54a662097a65adb7b17ef50" style="width: 100.0%; height: 100.0%;">Shelter ID: 2784<br>Location: N/A</div>`)[0];
+                popup_036a9c6a606d7b9e069811e7a2e333a5.setContent(html_318d5c3fe54a662097a65adb7b17ef50);
+            
+        
+
+        circle_marker_d17e15719c1bdb9c66ab8c338473beb7.bindPopup(popup_036a9c6a606d7b9e069811e7a2e333a5)
+        ;
+
+        
+    
+    
+            circle_marker_d17e15719c1bdb9c66ab8c338473beb7.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ceff20a1e15609520bc079582a2a651a = L.circleMarker(
+                [40.73508799999999, -73.874281],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_baf9a726c705f940a69c2ad2cf453f43 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da421f72fa91f1fd769677791cc6d2c9 = $(`<div id="html_da421f72fa91f1fd769677791cc6d2c9" style="width: 100.0%; height: 100.0%;">Shelter ID: 2795<br>Location: N/A</div>`)[0];
+                popup_baf9a726c705f940a69c2ad2cf453f43.setContent(html_da421f72fa91f1fd769677791cc6d2c9);
+            
+        
+
+        circle_marker_ceff20a1e15609520bc079582a2a651a.bindPopup(popup_baf9a726c705f940a69c2ad2cf453f43)
+        ;
+
+        
+    
+    
+            circle_marker_ceff20a1e15609520bc079582a2a651a.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfb3483e8818670684ca2e8875152a36 = L.circleMarker(
+                [40.735157, -73.874733],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_68870d65c949013789eb27cbd014b011 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ca63eb6f1561f42f082e2d060246cb74 = $(`<div id="html_ca63eb6f1561f42f082e2d060246cb74" style="width: 100.0%; height: 100.0%;">Shelter ID: 2803<br>Location: N/A</div>`)[0];
+                popup_68870d65c949013789eb27cbd014b011.setContent(html_ca63eb6f1561f42f082e2d060246cb74);
+            
+        
+
+        circle_marker_dfb3483e8818670684ca2e8875152a36.bindPopup(popup_68870d65c949013789eb27cbd014b011)
+        ;
+
+        
+    
+    
+            circle_marker_dfb3483e8818670684ca2e8875152a36.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b001d27464c7144f5095cae687b2cf36 = L.circleMarker(
+                [40.749731000000004, -73.939243],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_4ec1a40623ce47e20a4d55a0011c0e21 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_39b7132ce48d67b57cdd8834194a7580 = $(`<div id="html_39b7132ce48d67b57cdd8834194a7580" style="width: 100.0%; height: 100.0%;">Shelter ID: 2815<br>Location: N/A</div>`)[0];
+                popup_4ec1a40623ce47e20a4d55a0011c0e21.setContent(html_39b7132ce48d67b57cdd8834194a7580);
+            
+        
+
+        circle_marker_b001d27464c7144f5095cae687b2cf36.bindPopup(popup_4ec1a40623ce47e20a4d55a0011c0e21)
+        ;
+
+        
+    
+    
+            circle_marker_b001d27464c7144f5095cae687b2cf36.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32ab18735712b8da4a815fc2263bb88e = L.circleMarker(
+                [40.74157000000001, -73.907145],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_8daab188ecb79ec372fb333b86305b78 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2953e095266f1a8ec365bcb0bdd2bcbf = $(`<div id="html_2953e095266f1a8ec365bcb0bdd2bcbf" style="width: 100.0%; height: 100.0%;">Shelter ID: 2835<br>Location: N/A</div>`)[0];
+                popup_8daab188ecb79ec372fb333b86305b78.setContent(html_2953e095266f1a8ec365bcb0bdd2bcbf);
+            
+        
+
+        circle_marker_32ab18735712b8da4a815fc2263bb88e.bindPopup(popup_8daab188ecb79ec372fb333b86305b78)
+        ;
+
+        
+    
+    
+            circle_marker_32ab18735712b8da4a815fc2263bb88e.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7af872fb6fde696b26d503205cd0a13b = L.circleMarker(
+                [40.694753999999996, -73.802263],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_a9c84894389de240c4454eb7af73cc21 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_921e8d0e75808fcb53c3be8f66a110aa = $(`<div id="html_921e8d0e75808fcb53c3be8f66a110aa" style="width: 100.0%; height: 100.0%;">Shelter ID: 2850<br>Location: N/A</div>`)[0];
+                popup_a9c84894389de240c4454eb7af73cc21.setContent(html_921e8d0e75808fcb53c3be8f66a110aa);
+            
+        
+
+        circle_marker_7af872fb6fde696b26d503205cd0a13b.bindPopup(popup_a9c84894389de240c4454eb7af73cc21)
+        ;
+
+        
+    
+    
+            circle_marker_7af872fb6fde696b26d503205cd0a13b.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6f090c42f638415e42059b921445c92f = L.circleMarker(
+                [40.719961999999995, -73.839982],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_d5d711577ca8691639853dfe007610dd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_465e29627f0d941ecc1c8d158f0279bc = $(`<div id="html_465e29627f0d941ecc1c8d158f0279bc" style="width: 100.0%; height: 100.0%;">Shelter ID: 2874<br>Location: N/A</div>`)[0];
+                popup_d5d711577ca8691639853dfe007610dd.setContent(html_465e29627f0d941ecc1c8d158f0279bc);
+            
+        
+
+        circle_marker_6f090c42f638415e42059b921445c92f.bindPopup(popup_d5d711577ca8691639853dfe007610dd)
+        ;
+
+        
+    
+    
+            circle_marker_6f090c42f638415e42059b921445c92f.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b55d79bbfe047c76a846c1f0717bcccc = L.circleMarker(
+                [40.73313100000001, -73.87111],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_1854fe8d660cf249c053e63a430ed792 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_59f7c5945573e3ec9591eccd4bb234d5 = $(`<div id="html_59f7c5945573e3ec9591eccd4bb234d5" style="width: 100.0%; height: 100.0%;">Shelter ID: 2896<br>Location: N/A</div>`)[0];
+                popup_1854fe8d660cf249c053e63a430ed792.setContent(html_59f7c5945573e3ec9591eccd4bb234d5);
+            
+        
+
+        circle_marker_b55d79bbfe047c76a846c1f0717bcccc.bindPopup(popup_1854fe8d660cf249c053e63a430ed792)
+        ;
+
+        
+    
+    
+            circle_marker_b55d79bbfe047c76a846c1f0717bcccc.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8243df1c2888bcdfbb930bb1a877a240 = L.circleMarker(
+                [40.733166, -73.871599],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_81f3678c9edecd90f94b3ce6c37bbc5e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_01b52b89295ccb4e7374b9cbab358091 = $(`<div id="html_01b52b89295ccb4e7374b9cbab358091" style="width: 100.0%; height: 100.0%;">Shelter ID: 2897<br>Location: N/A</div>`)[0];
+                popup_81f3678c9edecd90f94b3ce6c37bbc5e.setContent(html_01b52b89295ccb4e7374b9cbab358091);
+            
+        
+
+        circle_marker_8243df1c2888bcdfbb930bb1a877a240.bindPopup(popup_81f3678c9edecd90f94b3ce6c37bbc5e)
+        ;
+
+        
+    
+    
+            circle_marker_8243df1c2888bcdfbb930bb1a877a240.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12fc921dbc7b5bf907b59241ac5ec298 = L.circleMarker(
+                [40.733177, -73.871892],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_c2e47faf0ef20554f54eeb4d7f17edcb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b1191b4358b1f2362c9cf272876c7d31 = $(`<div id="html_b1191b4358b1f2362c9cf272876c7d31" style="width: 100.0%; height: 100.0%;">Shelter ID: 2898<br>Location: N/A</div>`)[0];
+                popup_c2e47faf0ef20554f54eeb4d7f17edcb.setContent(html_b1191b4358b1f2362c9cf272876c7d31);
+            
+        
+
+        circle_marker_12fc921dbc7b5bf907b59241ac5ec298.bindPopup(popup_c2e47faf0ef20554f54eeb4d7f17edcb)
+        ;
+
+        
+    
+    
+            circle_marker_12fc921dbc7b5bf907b59241ac5ec298.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98499ba3a246249a318f45f7d23b01eb = L.circleMarker(
+                [40.712234, -73.825563],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_cbcc00eb29308b7209481313c38cf064 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7a2b6822da2ed9db51acd9b7a98cb569 = $(`<div id="html_7a2b6822da2ed9db51acd9b7a98cb569" style="width: 100.0%; height: 100.0%;">Shelter ID: 2928<br>Location: N/A</div>`)[0];
+                popup_cbcc00eb29308b7209481313c38cf064.setContent(html_7a2b6822da2ed9db51acd9b7a98cb569);
+            
+        
+
+        circle_marker_98499ba3a246249a318f45f7d23b01eb.bindPopup(popup_cbcc00eb29308b7209481313c38cf064)
+        ;
+
+        
+    
+    
+            circle_marker_98499ba3a246249a318f45f7d23b01eb.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b59e32334fc126007f294b9a65ab4f73 = L.circleMarker(
+                [40.701874, -73.808659],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_261cee8a50655f5ba0912d8f2dbca8e2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a823ab7455ce2764c06a5cd6816d40ef = $(`<div id="html_a823ab7455ce2764c06a5cd6816d40ef" style="width: 100.0%; height: 100.0%;">Shelter ID: 2930<br>Location: N/A</div>`)[0];
+                popup_261cee8a50655f5ba0912d8f2dbca8e2.setContent(html_a823ab7455ce2764c06a5cd6816d40ef);
+            
+        
+
+        circle_marker_b59e32334fc126007f294b9a65ab4f73.bindPopup(popup_261cee8a50655f5ba0912d8f2dbca8e2)
+        ;
+
+        
+    
+    
+            circle_marker_b59e32334fc126007f294b9a65ab4f73.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b904552f01bed2533964f4754da6456 = L.circleMarker(
+                [40.709924, -73.818929],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_0e6c85305e4c074c5a44b1732dc4497f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b0bf3c27ec6cb70b097809d0b24d6a4b = $(`<div id="html_b0bf3c27ec6cb70b097809d0b24d6a4b" style="width: 100.0%; height: 100.0%;">Shelter ID: 2955<br>Location: N/A</div>`)[0];
+                popup_0e6c85305e4c074c5a44b1732dc4497f.setContent(html_b0bf3c27ec6cb70b097809d0b24d6a4b);
+            
+        
+
+        circle_marker_2b904552f01bed2533964f4754da6456.bindPopup(popup_0e6c85305e4c074c5a44b1732dc4497f)
+        ;
+
+        
+    
+    
+            circle_marker_2b904552f01bed2533964f4754da6456.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3eb39fd2fbbbfc981a2ca32c5162c72a = L.circleMarker(
+                [40.71358799999999, -73.829739],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_479eb139bb56a7e91de94a5117d0dbc8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fe6cea56a4a122b82ac22be0f6e2f7b7 = $(`<div id="html_fe6cea56a4a122b82ac22be0f6e2f7b7" style="width: 100.0%; height: 100.0%;">Shelter ID: 2960<br>Location: N/A</div>`)[0];
+                popup_479eb139bb56a7e91de94a5117d0dbc8.setContent(html_fe6cea56a4a122b82ac22be0f6e2f7b7);
+            
+        
+
+        circle_marker_3eb39fd2fbbbfc981a2ca32c5162c72a.bindPopup(popup_479eb139bb56a7e91de94a5117d0dbc8)
+        ;
+
+        
+    
+    
+            circle_marker_3eb39fd2fbbbfc981a2ca32c5162c72a.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d35f82a693709cf6e18b29becfd9db2 = L.circleMarker(
+                [40.74316199999999, -73.916519],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_ed0eee69b54b8c115f29bd05c874d83f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c2d830113c59219b8c86d80161babd05 = $(`<div id="html_c2d830113c59219b8c86d80161babd05" style="width: 100.0%; height: 100.0%;">Shelter ID: 2964<br>Location: N/A</div>`)[0];
+                popup_ed0eee69b54b8c115f29bd05c874d83f.setContent(html_c2d830113c59219b8c86d80161babd05);
+            
+        
+
+        circle_marker_0d35f82a693709cf6e18b29becfd9db2.bindPopup(popup_ed0eee69b54b8c115f29bd05c874d83f)
+        ;
+
+        
+    
+    
+            circle_marker_0d35f82a693709cf6e18b29becfd9db2.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_31c6f7285b15635edbafad63cae89ef8 = L.circleMarker(
+                [40.733132, -73.871062],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_2bbe82ebe4564f5ad0889a9eb750dd5a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3fcf8467d2245b44e5b89c9af4e9b2b0 = $(`<div id="html_3fcf8467d2245b44e5b89c9af4e9b2b0" style="width: 100.0%; height: 100.0%;">Shelter ID: 2968<br>Location: N/A</div>`)[0];
+                popup_2bbe82ebe4564f5ad0889a9eb750dd5a.setContent(html_3fcf8467d2245b44e5b89c9af4e9b2b0);
+            
+        
+
+        circle_marker_31c6f7285b15635edbafad63cae89ef8.bindPopup(popup_2bbe82ebe4564f5ad0889a9eb750dd5a)
+        ;
+
+        
+    
+    
+            circle_marker_31c6f7285b15635edbafad63cae89ef8.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_90469e127c50a718e2a05efc1b1fb39e = L.circleMarker(
+                [40.743326, -73.916871],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_32bbc9027cbf7cc34acd5a94aaed2c89 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_afc5e704326c30c6c4f2f43d3243c82c = $(`<div id="html_afc5e704326c30c6c4f2f43d3243c82c" style="width: 100.0%; height: 100.0%;">Shelter ID: 2975<br>Location: N/A</div>`)[0];
+                popup_32bbc9027cbf7cc34acd5a94aaed2c89.setContent(html_afc5e704326c30c6c4f2f43d3243c82c);
+            
+        
+
+        circle_marker_90469e127c50a718e2a05efc1b1fb39e.bindPopup(popup_32bbc9027cbf7cc34acd5a94aaed2c89)
+        ;
+
+        
+    
+    
+            circle_marker_90469e127c50a718e2a05efc1b1fb39e.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f8e14138b41f8a4908a21a61d788e7d = L.circleMarker(
+                [40.709774, -73.819745],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_2957182ff24c9d0e7d4ebf93f701d331 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_40b9288c6059c3315ff2fa997dd7dfd1 = $(`<div id="html_40b9288c6059c3315ff2fa997dd7dfd1" style="width: 100.0%; height: 100.0%;">Shelter ID: 3007<br>Location: N/A</div>`)[0];
+                popup_2957182ff24c9d0e7d4ebf93f701d331.setContent(html_40b9288c6059c3315ff2fa997dd7dfd1);
+            
+        
+
+        circle_marker_5f8e14138b41f8a4908a21a61d788e7d.bindPopup(popup_2957182ff24c9d0e7d4ebf93f701d331)
+        ;
+
+        
+    
+    
+            circle_marker_5f8e14138b41f8a4908a21a61d788e7d.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cb643705f23a3b123bf0f29a0a47fe58 = L.circleMarker(
+                [40.731288, -73.864812],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_025b15bc5ca83d9b8d225b6fd734cec8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b5dc9c71b71e9ce3532837e012a34ef = $(`<div id="html_5b5dc9c71b71e9ce3532837e012a34ef" style="width: 100.0%; height: 100.0%;">Shelter ID: 3028<br>Location: N/A</div>`)[0];
+                popup_025b15bc5ca83d9b8d225b6fd734cec8.setContent(html_5b5dc9c71b71e9ce3532837e012a34ef);
+            
+        
+
+        circle_marker_cb643705f23a3b123bf0f29a0a47fe58.bindPopup(popup_025b15bc5ca83d9b8d225b6fd734cec8)
+        ;
+
+        
+    
+    
+            circle_marker_cb643705f23a3b123bf0f29a0a47fe58.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26bb36e5b2a78e3bcb0e8e1f2e63cef9 = L.circleMarker(
+                [40.724061, -73.849852],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_59fad1c3e16eeb4245f4a180a6490cfc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69157d732e59057ad5a03f4d7f1b6c19 = $(`<div id="html_69157d732e59057ad5a03f4d7f1b6c19" style="width: 100.0%; height: 100.0%;">Shelter ID: 3029<br>Location: N/A</div>`)[0];
+                popup_59fad1c3e16eeb4245f4a180a6490cfc.setContent(html_69157d732e59057ad5a03f4d7f1b6c19);
+            
+        
+
+        circle_marker_26bb36e5b2a78e3bcb0e8e1f2e63cef9.bindPopup(popup_59fad1c3e16eeb4245f4a180a6490cfc)
+        ;
+
+        
+    
+    
+            circle_marker_26bb36e5b2a78e3bcb0e8e1f2e63cef9.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a6f0bf122e6c8bc3df69665341e077b6 = L.circleMarker(
+                [40.74383, -73.926599],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_49c8a9c819012c608fa7bb38eaddd457 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0d8a327c7111fd210f0f534d958a31da = $(`<div id="html_0d8a327c7111fd210f0f534d958a31da" style="width: 100.0%; height: 100.0%;">Shelter ID: 3042<br>Location: N/A</div>`)[0];
+                popup_49c8a9c819012c608fa7bb38eaddd457.setContent(html_0d8a327c7111fd210f0f534d958a31da);
+            
+        
+
+        circle_marker_a6f0bf122e6c8bc3df69665341e077b6.bindPopup(popup_49c8a9c819012c608fa7bb38eaddd457)
+        ;
+
+        
+    
+    
+            circle_marker_a6f0bf122e6c8bc3df69665341e077b6.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eeb043d6c17f6908eef5e10b1948f7d6 = L.circleMarker(
+                [40.749599999999994, -73.93862000000001],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_8666547e2e16069752d7bcb1bc9fff4f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_736565f0234defa00f54d35c21cad454 = $(`<div id="html_736565f0234defa00f54d35c21cad454" style="width: 100.0%; height: 100.0%;">Shelter ID: 3060<br>Location: N/A</div>`)[0];
+                popup_8666547e2e16069752d7bcb1bc9fff4f.setContent(html_736565f0234defa00f54d35c21cad454);
+            
+        
+
+        circle_marker_eeb043d6c17f6908eef5e10b1948f7d6.bindPopup(popup_8666547e2e16069752d7bcb1bc9fff4f)
+        ;
+
+        
+    
+    
+            circle_marker_eeb043d6c17f6908eef5e10b1948f7d6.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ffe3ffa6ec54c0a28c688946ea3ef64b = L.circleMarker(
+                [40.748595, -73.938591],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_a5a12a86d6f577e6ca6b04bfe0b9b060 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_68a59a4ff18e07438893530335b77cf1 = $(`<div id="html_68a59a4ff18e07438893530335b77cf1" style="width: 100.0%; height: 100.0%;">Shelter ID: 3066<br>Location: N/A</div>`)[0];
+                popup_a5a12a86d6f577e6ca6b04bfe0b9b060.setContent(html_68a59a4ff18e07438893530335b77cf1);
+            
+        
+
+        circle_marker_ffe3ffa6ec54c0a28c688946ea3ef64b.bindPopup(popup_a5a12a86d6f577e6ca6b04bfe0b9b060)
+        ;
+
+        
+    
+    
+            circle_marker_ffe3ffa6ec54c0a28c688946ea3ef64b.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6470c4122d54fc4feaa3a3d34707a8e3 = L.circleMarker(
+                [40.71505999999999, -73.8317],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_a98c6b3446021970e9a7dc55034f4dad = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8c1a6d5e6c847659053a29dd961624b3 = $(`<div id="html_8c1a6d5e6c847659053a29dd961624b3" style="width: 100.0%; height: 100.0%;">Shelter ID: 3112<br>Location: N/A</div>`)[0];
+                popup_a98c6b3446021970e9a7dc55034f4dad.setContent(html_8c1a6d5e6c847659053a29dd961624b3);
+            
+        
+
+        circle_marker_6470c4122d54fc4feaa3a3d34707a8e3.bindPopup(popup_a98c6b3446021970e9a7dc55034f4dad)
+        ;
+
+        
+    
+    
+            circle_marker_6470c4122d54fc4feaa3a3d34707a8e3.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_362ad77b291168214ce1a966875f85a0 = L.circleMarker(
+                [40.736430000000006, -73.87831],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_6cc8f5931c74a5ac6477c7ebb21b5039 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4488180bf8cc00eea7f9575a4ce344a7 = $(`<div id="html_4488180bf8cc00eea7f9575a4ce344a7" style="width: 100.0%; height: 100.0%;">Shelter ID: 3117<br>Location: N/A</div>`)[0];
+                popup_6cc8f5931c74a5ac6477c7ebb21b5039.setContent(html_4488180bf8cc00eea7f9575a4ce344a7);
+            
+        
+
+        circle_marker_362ad77b291168214ce1a966875f85a0.bindPopup(popup_6cc8f5931c74a5ac6477c7ebb21b5039)
+        ;
+
+        
+    
+    
+            circle_marker_362ad77b291168214ce1a966875f85a0.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86d0088c57a43603d521e3853c72f826 = L.circleMarker(
+                [40.702643, -73.814472],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2cc02c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04c82980da66cb7acbd1230037c9fa91);
+        
+    
+        var popup_35f2911afbd642381c7a27af481aca3b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45ce86c8e0d4997ec2a2ef10564e53f4 = $(`<div id="html_45ce86c8e0d4997ec2a2ef10564e53f4" style="width: 100.0%; height: 100.0%;">Shelter ID: 3154<br>Location: N/A</div>`)[0];
+                popup_35f2911afbd642381c7a27af481aca3b.setContent(html_45ce86c8e0d4997ec2a2ef10564e53f4);
+            
+        
+
+        circle_marker_86d0088c57a43603d521e3853c72f826.bindPopup(popup_35f2911afbd642381c7a27af481aca3b)
+        ;
+
+        
+    
+    
+            circle_marker_86d0088c57a43603d521e3853c72f826.bindTooltip(
+                `<div>
+                     MTA Bus Shelter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_04c82980da66cb7acbd1230037c9fa91.addTo(map_dd070344f289e3b46f6f7d51137508ec);
+        
+    
+            var feature_group_1a18ec313d75348ce652688100340c31 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_45b2d1976a3a05c59387e0a4edd955c9 = L.circleMarker(
+                [40.761247, -73.963718],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_5e80141fbbaab5749e2f493829bd6dd4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c699d3e7fd5dc11dbdd0581c61fa77f4 = $(`<div id="html_c699d3e7fd5dc11dbdd0581c61fa77f4" style="width: 100.0%; height: 100.0%;"><b>Stop #1: E 60 ST/2 AV</b><br>ID: 450338<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_5e80141fbbaab5749e2f493829bd6dd4.setContent(html_c699d3e7fd5dc11dbdd0581c61fa77f4);
+            
+        
+
+        circle_marker_45b2d1976a3a05c59387e0a4edd955c9.bindPopup(popup_5e80141fbbaab5749e2f493829bd6dd4)
+        ;
+
+        
+    
+    
+            circle_marker_45b2d1976a3a05c59387e0a4edd955c9.bindTooltip(
+                `<div>
+                     E 60 ST/2 AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7227a9d9cf01881b118b4448d8f0adf6 = L.circleMarker(
+                [40.749724, -73.938817],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_c9e0ee51170316fcf8d81df33319e7cc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4250d1c5d6ce81f61a7d997b75007811 = $(`<div id="html_4250d1c5d6ce81f61a7d997b75007811" style="width: 100.0%; height: 100.0%;"><b>Stop #2: QUEENS PLAZA SOUTH/28 ST</b><br>ID: 505158<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_c9e0ee51170316fcf8d81df33319e7cc.setContent(html_4250d1c5d6ce81f61a7d997b75007811);
+            
+        
+
+        circle_marker_7227a9d9cf01881b118b4448d8f0adf6.bindPopup(popup_c9e0ee51170316fcf8d81df33319e7cc)
+        ;
+
+        
+    
+    
+            circle_marker_7227a9d9cf01881b118b4448d8f0adf6.bindTooltip(
+                `<div>
+                     QUEENS PLAZA SOUTH/28 ST (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f4204b3dfd454a2d64f8a5f615b5457 = L.circleMarker(
+                [40.745932, -73.934522],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_d0520b0a081cdf78ce40f617fdab6027 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b4f6557588096644b5e123f123d74dde = $(`<div id="html_b4f6557588096644b5e123f123d74dde" style="width: 100.0%; height: 100.0%;"><b>Stop #3: QUEENS BLVD/SKILLMAN AV</b><br>ID: 503293<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_d0520b0a081cdf78ce40f617fdab6027.setContent(html_b4f6557588096644b5e123f123d74dde);
+            
+        
+
+        circle_marker_0f4204b3dfd454a2d64f8a5f615b5457.bindPopup(popup_d0520b0a081cdf78ce40f617fdab6027)
+        ;
+
+        
+    
+    
+            circle_marker_0f4204b3dfd454a2d64f8a5f615b5457.bindTooltip(
+                `<div>
+                     QUEENS BLVD/SKILLMAN AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2d58edd64bc42555bdca074ec664f38 = L.circleMarker(
+                [40.744237, -73.92968],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_67a2eb96fa442731c7cd532a50bec011 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6bdd7c7dbc5acbf29c571412e453846d = $(`<div id="html_6bdd7c7dbc5acbf29c571412e453846d" style="width: 100.0%; height: 100.0%;"><b>Stop #4: QUEENS BLVD/35 ST</b><br>ID: 503295<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_67a2eb96fa442731c7cd532a50bec011.setContent(html_6bdd7c7dbc5acbf29c571412e453846d);
+            
+        
+
+        circle_marker_e2d58edd64bc42555bdca074ec664f38.bindPopup(popup_67a2eb96fa442731c7cd532a50bec011)
+        ;
+
+        
+    
+    
+            circle_marker_e2d58edd64bc42555bdca074ec664f38.bindTooltip(
+                `<div>
+                     QUEENS BLVD/35 ST (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_427ad64560f72c23e03e262a8865bd4b = L.circleMarker(
+                [40.74385, -73.92655],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_38eb4621013b51aca30e149f9c0f7861 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b437d7bff0c5a58588b0015228aaa7b5 = $(`<div id="html_b437d7bff0c5a58588b0015228aaa7b5" style="width: 100.0%; height: 100.0%;"><b>Stop #5: QUEENS BLVD/38 ST</b><br>ID: 503296<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_38eb4621013b51aca30e149f9c0f7861.setContent(html_b437d7bff0c5a58588b0015228aaa7b5);
+            
+        
+
+        circle_marker_427ad64560f72c23e03e262a8865bd4b.bindPopup(popup_38eb4621013b51aca30e149f9c0f7861)
+        ;
+
+        
+    
+    
+            circle_marker_427ad64560f72c23e03e262a8865bd4b.bindTooltip(
+                `<div>
+                     QUEENS BLVD/38 ST (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_561942ec83398f63a4b97352b7d630f3 = L.circleMarker(
+                [40.743498, -73.923254],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_a724e52036cae5c8eb7b7b5da69cf248 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fb7c16796aad9d8dcc96a006922ba644 = $(`<div id="html_fb7c16796aad9d8dcc96a006922ba644" style="width: 100.0%; height: 100.0%;"><b>Stop #6: QUEENS BLVD/41 ST</b><br>ID: 503298<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_a724e52036cae5c8eb7b7b5da69cf248.setContent(html_fb7c16796aad9d8dcc96a006922ba644);
+            
+        
+
+        circle_marker_561942ec83398f63a4b97352b7d630f3.bindPopup(popup_a724e52036cae5c8eb7b7b5da69cf248)
+        ;
+
+        
+    
+    
+            circle_marker_561942ec83398f63a4b97352b7d630f3.bindTooltip(
+                `<div>
+                     QUEENS BLVD/41 ST (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_329402ebd635467eb3f41903b54d5b28 = L.circleMarker(
+                [40.742964, -73.918617],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_85207c63bb19ae4c2052d1edd9615cf5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5f2ed5fb25d6b4fe0ba1e07b578170e0 = $(`<div id="html_5f2ed5fb25d6b4fe0ba1e07b578170e0" style="width: 100.0%; height: 100.0%;"><b>Stop #7: QUEENS BLVD/46 ST</b><br>ID: 503300<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_85207c63bb19ae4c2052d1edd9615cf5.setContent(html_5f2ed5fb25d6b4fe0ba1e07b578170e0);
+            
+        
+
+        circle_marker_329402ebd635467eb3f41903b54d5b28.bindPopup(popup_85207c63bb19ae4c2052d1edd9615cf5)
+        ;
+
+        
+    
+    
+            circle_marker_329402ebd635467eb3f41903b54d5b28.bindTooltip(
+                `<div>
+                     QUEENS BLVD/46 ST (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a08eaa6f3ebd9e7d844c9993d145eb9 = L.circleMarker(
+                [40.742253, -73.912725],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_1cdbbdc491c0372b71c790a9a0b1b399 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_61da169cc012a71c78539bcc8a066164 = $(`<div id="html_61da169cc012a71c78539bcc8a066164" style="width: 100.0%; height: 100.0%;"><b>Stop #8: QUEENS BLVD/52 ST</b><br>ID: 551618<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_1cdbbdc491c0372b71c790a9a0b1b399.setContent(html_61da169cc012a71c78539bcc8a066164);
+            
+        
+
+        circle_marker_1a08eaa6f3ebd9e7d844c9993d145eb9.bindPopup(popup_1cdbbdc491c0372b71c790a9a0b1b399)
+        ;
+
+        
+    
+    
+            circle_marker_1a08eaa6f3ebd9e7d844c9993d145eb9.bindTooltip(
+                `<div>
+                     QUEENS BLVD/52 ST (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_505e3e2292db7a8cdc8fd9fa5ff97d02 = L.circleMarker(
+                [40.741613, -73.907357],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_448bc8145646e91aba79cb7c80ddacab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0f489a4bda9023fd6704167886629383 = $(`<div id="html_0f489a4bda9023fd6704167886629383" style="width: 100.0%; height: 100.0%;"><b>Stop #9: QUEENS BLVD/58 ST</b><br>ID: 551622<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_448bc8145646e91aba79cb7c80ddacab.setContent(html_0f489a4bda9023fd6704167886629383);
+            
+        
+
+        circle_marker_505e3e2292db7a8cdc8fd9fa5ff97d02.bindPopup(popup_448bc8145646e91aba79cb7c80ddacab)
+        ;
+
+        
+    
+    
+            circle_marker_505e3e2292db7a8cdc8fd9fa5ff97d02.bindTooltip(
+                `<div>
+                     QUEENS BLVD/58 ST (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5e066a15d567ff736fd0313f7d75708f = L.circleMarker(
+                [40.741289, -73.904435],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_a85aca087bbe8a9162580fca010391de = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d692e07c936a5d92dbbd3ed3e29ced36 = $(`<div id="html_d692e07c936a5d92dbbd3ed3e29ced36" style="width: 100.0%; height: 100.0%;"><b>Stop #10: QUEENS BLVD/60 ST</b><br>ID: 551624<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_a85aca087bbe8a9162580fca010391de.setContent(html_d692e07c936a5d92dbbd3ed3e29ced36);
+            
+        
+
+        circle_marker_5e066a15d567ff736fd0313f7d75708f.bindPopup(popup_a85aca087bbe8a9162580fca010391de)
+        ;
+
+        
+    
+    
+            circle_marker_5e066a15d567ff736fd0313f7d75708f.bindTooltip(
+                `<div>
+                     QUEENS BLVD/60 ST (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c33b10bbfdcc881afdb41a60c4d83ec = L.circleMarker(
+                [40.741042, -73.902394],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_36e468fa8e0a1f118425031ee8626807 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f331107ffe2b2bb465ba76a6595cf197 = $(`<div id="html_f331107ffe2b2bb465ba76a6595cf197" style="width: 100.0%; height: 100.0%;"><b>Stop #11: QUEENS BLVD/61 ST</b><br>ID: 551626<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_36e468fa8e0a1f118425031ee8626807.setContent(html_f331107ffe2b2bb465ba76a6595cf197);
+            
+        
+
+        circle_marker_9c33b10bbfdcc881afdb41a60c4d83ec.bindPopup(popup_36e468fa8e0a1f118425031ee8626807)
+        ;
+
+        
+    
+    
+            circle_marker_9c33b10bbfdcc881afdb41a60c4d83ec.bindTooltip(
+                `<div>
+                     QUEENS BLVD/61 ST (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a8cc6b5efae929985c0f5257bab1d03 = L.circleMarker(
+                [40.740733, -73.899812],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_97c569cd5b7fd7d4a9d7ef9eaca17a5f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e0845b56377f3a9d474610450861e179 = $(`<div id="html_e0845b56377f3a9d474610450861e179" style="width: 100.0%; height: 100.0%;"><b>Stop #12: QUEENS BLVD/65 PL</b><br>ID: 551628<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_97c569cd5b7fd7d4a9d7ef9eaca17a5f.setContent(html_e0845b56377f3a9d474610450861e179);
+            
+        
+
+        circle_marker_9a8cc6b5efae929985c0f5257bab1d03.bindPopup(popup_97c569cd5b7fd7d4a9d7ef9eaca17a5f)
+        ;
+
+        
+    
+    
+            circle_marker_9a8cc6b5efae929985c0f5257bab1d03.bindTooltip(
+                `<div>
+                     QUEENS BLVD/65 PL (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5b96680fa06cd892a25f310310d1048c = L.circleMarker(
+                [40.740067, -73.895982],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_6c408d16600fd3d21f6ab68f40081f46 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3a016ac642c1bb74bf7c76cc53f64653 = $(`<div id="html_3a016ac642c1bb74bf7c76cc53f64653" style="width: 100.0%; height: 100.0%;"><b>Stop #13: QUEENS BLVD/69 ST</b><br>ID: 553407<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_6c408d16600fd3d21f6ab68f40081f46.setContent(html_3a016ac642c1bb74bf7c76cc53f64653);
+            
+        
+
+        circle_marker_5b96680fa06cd892a25f310310d1048c.bindPopup(popup_6c408d16600fd3d21f6ab68f40081f46)
+        ;
+
+        
+    
+    
+            circle_marker_5b96680fa06cd892a25f310310d1048c.bindTooltip(
+                `<div>
+                     QUEENS BLVD/69 ST (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_385a1aa866353a5dda0432601517e731 = L.circleMarker(
+                [40.739327, -73.892064],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_c700bc4f34530311d295b8e8e75303b4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3969740bb4a18d6545cc92f3aefa13b = $(`<div id="html_d3969740bb4a18d6545cc92f3aefa13b" style="width: 100.0%; height: 100.0%;"><b>Stop #14: QUEENS BLVD/72 ST</b><br>ID: 551634<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_c700bc4f34530311d295b8e8e75303b4.setContent(html_d3969740bb4a18d6545cc92f3aefa13b);
+            
+        
+
+        circle_marker_385a1aa866353a5dda0432601517e731.bindPopup(popup_c700bc4f34530311d295b8e8e75303b4)
+        ;
+
+        
+    
+    
+            circle_marker_385a1aa866353a5dda0432601517e731.bindTooltip(
+                `<div>
+                     QUEENS BLVD/72 ST (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49a08f6d68d1066fdcfb12c17393672b = L.circleMarker(
+                [40.73821, -73.886248],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_8f382ab30efc51cb586d4ceb099ffbcf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19df05a89d035e1a862c4973f549a718 = $(`<div id="html_19df05a89d035e1a862c4973f549a718" style="width: 100.0%; height: 100.0%;"><b>Stop #15: QUEENS BLVD/IRELAND ST</b><br>ID: 553037<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_8f382ab30efc51cb586d4ceb099ffbcf.setContent(html_19df05a89d035e1a862c4973f549a718);
+            
+        
+
+        circle_marker_49a08f6d68d1066fdcfb12c17393672b.bindPopup(popup_8f382ab30efc51cb586d4ceb099ffbcf)
+        ;
+
+        
+    
+    
+            circle_marker_49a08f6d68d1066fdcfb12c17393672b.bindTooltip(
+                `<div>
+                     QUEENS BLVD/IRELAND ST (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_42c80ad4cb08c9a1692c3ef48d89ded0 = L.circleMarker(
+                [40.737542, -73.882664],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_8ca32a5e5fe8419fce95d93bd6711254 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c9d6c1a731df1316e0b065db57bc67b4 = $(`<div id="html_c9d6c1a731df1316e0b065db57bc67b4" style="width: 100.0%; height: 100.0%;"><b>Stop #16: QUEENS BLVD/51 AV</b><br>ID: 551638<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_8ca32a5e5fe8419fce95d93bd6711254.setContent(html_c9d6c1a731df1316e0b065db57bc67b4);
+            
+        
+
+        circle_marker_42c80ad4cb08c9a1692c3ef48d89ded0.bindPopup(popup_8ca32a5e5fe8419fce95d93bd6711254)
+        ;
+
+        
+    
+    
+            circle_marker_42c80ad4cb08c9a1692c3ef48d89ded0.bindTooltip(
+                `<div>
+                     QUEENS BLVD/51 AV (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ee4554f06b2b4ad08bd5b52b74aed048 = L.circleMarker(
+                [40.737064, -73.880201],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_527b476bdcf4ab457a5f23ed6d7f4a0f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c0134447c78bf215b908ae12b4d08986 = $(`<div id="html_c0134447c78bf215b908ae12b4d08986" style="width: 100.0%; height: 100.0%;"><b>Stop #17: QUEENS BLVD/GOLDSMITH ST</b><br>ID: 551640<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_527b476bdcf4ab457a5f23ed6d7f4a0f.setContent(html_c0134447c78bf215b908ae12b4d08986);
+            
+        
+
+        circle_marker_ee4554f06b2b4ad08bd5b52b74aed048.bindPopup(popup_527b476bdcf4ab457a5f23ed6d7f4a0f)
+        ;
+
+        
+    
+    
+            circle_marker_ee4554f06b2b4ad08bd5b52b74aed048.bindTooltip(
+                `<div>
+                     QUEENS BLVD/GOLDSMITH ST (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dea9d753cdbe9c2e389299144b8640e1 = L.circleMarker(
+                [40.736488, -73.877711],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_2557078a4f96d8a4a8ad1bf2cd5ee121 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_723e8a77bcffda791bfe9885e4d1b7c9 = $(`<div id="html_723e8a77bcffda791bfe9885e4d1b7c9" style="width: 100.0%; height: 100.0%;"><b>Stop #18: QUEENS BLVD/GRAND AV</b><br>ID: 551641<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_2557078a4f96d8a4a8ad1bf2cd5ee121.setContent(html_723e8a77bcffda791bfe9885e4d1b7c9);
+            
+        
+
+        circle_marker_dea9d753cdbe9c2e389299144b8640e1.bindPopup(popup_2557078a4f96d8a4a8ad1bf2cd5ee121)
+        ;
+
+        
+    
+    
+            circle_marker_dea9d753cdbe9c2e389299144b8640e1.bindTooltip(
+                `<div>
+                     QUEENS BLVD/GRAND AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24fa773fbd1b3e44133452bc5cd90be0 = L.circleMarker(
+                [40.735399, -73.876143],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_a3749dbc9ca453c47b9cd48d225fa90c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16093c66bcc1476ecb43cf17ec4d5ee7 = $(`<div id="html_16093c66bcc1476ecb43cf17ec4d5ee7" style="width: 100.0%; height: 100.0%;"><b>Stop #19: QUEENS BLVD/55 AV</b><br>ID: 504398<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_a3749dbc9ca453c47b9cd48d225fa90c.setContent(html_16093c66bcc1476ecb43cf17ec4d5ee7);
+            
+        
+
+        circle_marker_24fa773fbd1b3e44133452bc5cd90be0.bindPopup(popup_a3749dbc9ca453c47b9cd48d225fa90c)
+        ;
+
+        
+    
+    
+            circle_marker_24fa773fbd1b3e44133452bc5cd90be0.bindTooltip(
+                `<div>
+                     QUEENS BLVD/55 AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a5aaf565cd25f9c748ff1a4690bc786 = L.circleMarker(
+                [40.733377, -73.870851],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_5c03339f004def5c942c32c057a2dfc8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_33fd8861b2cc55d7f3d7585330fd5d52 = $(`<div id="html_33fd8861b2cc55d7f3d7585330fd5d52" style="width: 100.0%; height: 100.0%;"><b>Stop #20: QUEENS BLVD/WOODHAVEN BLVD</b><br>ID: 504400<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_5c03339f004def5c942c32c057a2dfc8.setContent(html_33fd8861b2cc55d7f3d7585330fd5d52);
+            
+        
+
+        circle_marker_0a5aaf565cd25f9c748ff1a4690bc786.bindPopup(popup_5c03339f004def5c942c32c057a2dfc8)
+        ;
+
+        
+    
+    
+            circle_marker_0a5aaf565cd25f9c748ff1a4690bc786.bindTooltip(
+                `<div>
+                     QUEENS BLVD/WOODHAVEN BLVD (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b34c67168b7995833aa036be603e9985 = L.circleMarker(
+                [40.732402, -73.868197],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_19fd9b95d8990e2a1067676990a9a6d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a3973d6e169cc42365a2c3743d9ba77e = $(`<div id="html_a3973d6e169cc42365a2c3743d9ba77e" style="width: 100.0%; height: 100.0%;"><b>Stop #21: QUEENS BLVD/ELIOT AV</b><br>ID: 504401<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_19fd9b95d8990e2a1067676990a9a6d5.setContent(html_a3973d6e169cc42365a2c3743d9ba77e);
+            
+        
+
+        circle_marker_b34c67168b7995833aa036be603e9985.bindPopup(popup_19fd9b95d8990e2a1067676990a9a6d5)
+        ;
+
+        
+    
+    
+            circle_marker_b34c67168b7995833aa036be603e9985.bindTooltip(
+                `<div>
+                     QUEENS BLVD/ELIOT AV (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c200105b2dd42a305e3076a8638aee42 = L.circleMarker(
+                [40.730656, -73.864551],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_866c6f6c76a7d9d261314c72a59d6e71 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_43987c0d5f930f2e6df0c5ac392a184a = $(`<div id="html_43987c0d5f930f2e6df0c5ac392a184a" style="width: 100.0%; height: 100.0%;"><b>Stop #22: QUEENS BLVD/63 AV</b><br>ID: 551644<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_866c6f6c76a7d9d261314c72a59d6e71.setContent(html_43987c0d5f930f2e6df0c5ac392a184a);
+            
+        
+
+        circle_marker_c200105b2dd42a305e3076a8638aee42.bindPopup(popup_866c6f6c76a7d9d261314c72a59d6e71)
+        ;
+
+        
+    
+    
+            circle_marker_c200105b2dd42a305e3076a8638aee42.bindTooltip(
+                `<div>
+                     QUEENS BLVD/63 AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2293320559cdffa004bc774054d3b0c = L.circleMarker(
+                [40.729817, -73.862207],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_7104ebb1066491fc0134917b077402f6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5e1d74212d508b1127d7a4e4d9ad51b4 = $(`<div id="html_5e1d74212d508b1127d7a4e4d9ad51b4" style="width: 100.0%; height: 100.0%;"><b>Stop #23: QUEENS BLVD/63 DR</b><br>ID: 551645<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_7104ebb1066491fc0134917b077402f6.setContent(html_5e1d74212d508b1127d7a4e4d9ad51b4);
+            
+        
+
+        circle_marker_c2293320559cdffa004bc774054d3b0c.bindPopup(popup_7104ebb1066491fc0134917b077402f6)
+        ;
+
+        
+    
+    
+            circle_marker_c2293320559cdffa004bc774054d3b0c.bindTooltip(
+                `<div>
+                     QUEENS BLVD/63 DR (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_46725736f808f160a1e6489eb19fef1b = L.circleMarker(
+                [40.728403, -73.858329],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_211e2c4154fce03a370bffd56fdbbc56 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fcc711b88fda85ef330400a110e37a12 = $(`<div id="html_fcc711b88fda85ef330400a110e37a12" style="width: 100.0%; height: 100.0%;"><b>Stop #24: QUEENS BLVD/65 RD</b><br>ID: 553410<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_211e2c4154fce03a370bffd56fdbbc56.setContent(html_fcc711b88fda85ef330400a110e37a12);
+            
+        
+
+        circle_marker_46725736f808f160a1e6489eb19fef1b.bindPopup(popup_211e2c4154fce03a370bffd56fdbbc56)
+        ;
+
+        
+    
+    
+            circle_marker_46725736f808f160a1e6489eb19fef1b.bindTooltip(
+                `<div>
+                     QUEENS BLVD/65 RD (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_701bba71c3f62638a7784d080cce79d6 = L.circleMarker(
+                [40.726715, -73.853724],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_bc8107864721917a334ec9a1d1f97f24 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cc6297c0ac03c71311a3921727292652 = $(`<div id="html_cc6297c0ac03c71311a3921727292652" style="width: 100.0%; height: 100.0%;"><b>Stop #25: QUEENS BLVD/67 AV</b><br>ID: 551651<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_bc8107864721917a334ec9a1d1f97f24.setContent(html_cc6297c0ac03c71311a3921727292652);
+            
+        
+
+        circle_marker_701bba71c3f62638a7784d080cce79d6.bindPopup(popup_bc8107864721917a334ec9a1d1f97f24)
+        ;
+
+        
+    
+    
+            circle_marker_701bba71c3f62638a7784d080cce79d6.bindTooltip(
+                `<div>
+                     QUEENS BLVD/67 AV (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_92970e9a7063fe4b5a963d5eeba73317 = L.circleMarker(
+                [40.724188, -73.849989],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_12e0cb1541b4cad99d7bb595b592bba4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_77f99a9fb8889346e429aeb4c05bfbc1 = $(`<div id="html_77f99a9fb8889346e429aeb4c05bfbc1" style="width: 100.0%; height: 100.0%;"><b>Stop #26: QUEENS BLVD/68 DR</b><br>ID: 551654<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_12e0cb1541b4cad99d7bb595b592bba4.setContent(html_77f99a9fb8889346e429aeb4c05bfbc1);
+            
+        
+
+        circle_marker_92970e9a7063fe4b5a963d5eeba73317.bindPopup(popup_12e0cb1541b4cad99d7bb595b592bba4)
+        ;
+
+        
+    
+    
+            circle_marker_92970e9a7063fe4b5a963d5eeba73317.bindTooltip(
+                `<div>
+                     QUEENS BLVD/68 DR (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d21620ce21c343772e47fd44f698225f = L.circleMarker(
+                [40.722728, -73.847553],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_cdf21a0df6ca8900809851d7565c51dc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1c224e7d909c93a8e3d8b4a4299b9986 = $(`<div id="html_1c224e7d909c93a8e3d8b4a4299b9986" style="width: 100.0%; height: 100.0%;"><b>Stop #27: QUEENS BLVD/YELLOWSTONE BLVD</b><br>ID: 551656<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_cdf21a0df6ca8900809851d7565c51dc.setContent(html_1c224e7d909c93a8e3d8b4a4299b9986);
+            
+        
+
+        circle_marker_d21620ce21c343772e47fd44f698225f.bindPopup(popup_cdf21a0df6ca8900809851d7565c51dc)
+        ;
+
+        
+    
+    
+            circle_marker_d21620ce21c343772e47fd44f698225f.bindTooltip(
+                `<div>
+                     QUEENS BLVD/YELLOWSTONE BLVD (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f19e71d1db26f3454a36674fd985025e = L.circleMarker(
+                [40.72115, -73.843898],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_e0537facf84219ff985f8a564bead98c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4e72d70d5228ec8708dd573026edc4a1 = $(`<div id="html_4e72d70d5228ec8708dd573026edc4a1" style="width: 100.0%; height: 100.0%;"><b>Stop #28: QUEENS BLVD/71 AV</b><br>ID: 551657<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_e0537facf84219ff985f8a564bead98c.setContent(html_4e72d70d5228ec8708dd573026edc4a1);
+            
+        
+
+        circle_marker_f19e71d1db26f3454a36674fd985025e.bindPopup(popup_e0537facf84219ff985f8a564bead98c)
+        ;
+
+        
+    
+    
+            circle_marker_f19e71d1db26f3454a36674fd985025e.bindTooltip(
+                `<div>
+                     QUEENS BLVD/71 AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9415b39450c6bc41e95fe0aa9af4b128 = L.circleMarker(
+                [40.719282, -73.839729],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_08691211d56d162389c2b2b5910b2db9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0bcaff03ae86abfb3da5d9a67cac48af = $(`<div id="html_0bcaff03ae86abfb3da5d9a67cac48af" style="width: 100.0%; height: 100.0%;"><b>Stop #29: QUEENS BLVD/ASCAN AV</b><br>ID: 551660<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_08691211d56d162389c2b2b5910b2db9.setContent(html_0bcaff03ae86abfb3da5d9a67cac48af);
+            
+        
+
+        circle_marker_9415b39450c6bc41e95fe0aa9af4b128.bindPopup(popup_08691211d56d162389c2b2b5910b2db9)
+        ;
+
+        
+    
+    
+            circle_marker_9415b39450c6bc41e95fe0aa9af4b128.bindTooltip(
+                `<div>
+                     QUEENS BLVD/ASCAN AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_42d3c73b03d6735cd4d83be232388a40 = L.circleMarker(
+                [40.717471, -73.835903],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_81886c191afd84f4f4128edc82371d9f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7948bce97aed5e0b94f418ebee6b4f87 = $(`<div id="html_7948bce97aed5e0b94f418ebee6b4f87" style="width: 100.0%; height: 100.0%;"><b>Stop #30: QUEENS BLVD/76 AV</b><br>ID: 551663<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_81886c191afd84f4f4128edc82371d9f.setContent(html_7948bce97aed5e0b94f418ebee6b4f87);
+            
+        
+
+        circle_marker_42d3c73b03d6735cd4d83be232388a40.bindPopup(popup_81886c191afd84f4f4128edc82371d9f)
+        ;
+
+        
+    
+    
+            circle_marker_42d3c73b03d6735cd4d83be232388a40.bindTooltip(
+                `<div>
+                     QUEENS BLVD/76 AV (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a8acb69cb440d6d56d3757c18a40fb6 = L.circleMarker(
+                [40.715869, -73.833643],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_3cbc7db8a163981383156d1ae6b1f4fc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_21df19c51ecd99dac81c03eb8806f3c5 = $(`<div id="html_21df19c51ecd99dac81c03eb8806f3c5" style="width: 100.0%; height: 100.0%;"><b>Stop #31: QUEENS BLVD/77 AV</b><br>ID: 551664<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_3cbc7db8a163981383156d1ae6b1f4fc.setContent(html_21df19c51ecd99dac81c03eb8806f3c5);
+            
+        
+
+        circle_marker_3a8acb69cb440d6d56d3757c18a40fb6.bindPopup(popup_3cbc7db8a163981383156d1ae6b1f4fc)
+        ;
+
+        
+    
+    
+            circle_marker_3a8acb69cb440d6d56d3757c18a40fb6.bindTooltip(
+                `<div>
+                     QUEENS BLVD/77 AV (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_21f1d52cccb9fbe68d289e5a977ab995 = L.circleMarker(
+                [40.714421, -73.831749],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_8930a04b20e8b5ff0344df14997a1bdb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4aa970fe55d6f0c90f0ce72fd88d71f7 = $(`<div id="html_4aa970fe55d6f0c90f0ce72fd88d71f7" style="width: 100.0%; height: 100.0%;"><b>Stop #32: QUEENS BLVD/UNION TPKE</b><br>ID: 502490<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_8930a04b20e8b5ff0344df14997a1bdb.setContent(html_4aa970fe55d6f0c90f0ce72fd88d71f7);
+            
+        
+
+        circle_marker_21f1d52cccb9fbe68d289e5a977ab995.bindPopup(popup_8930a04b20e8b5ff0344df14997a1bdb)
+        ;
+
+        
+    
+    
+            circle_marker_21f1d52cccb9fbe68d289e5a977ab995.bindTooltip(
+                `<div>
+                     QUEENS BLVD/UNION TPKE (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb7872cd160e94dc8a66ae8df16664e8 = L.circleMarker(
+                [40.713624, -73.829759],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_3ddf8a054e8f9d54ceb33770b02fb9d4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3151153d864b56f997c9e150152ed49d = $(`<div id="html_3151153d864b56f997c9e150152ed49d" style="width: 100.0%; height: 100.0%;"><b>Stop #33: QUEENS BLVD/80 RD</b><br>ID: 550378<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_3ddf8a054e8f9d54ceb33770b02fb9d4.setContent(html_3151153d864b56f997c9e150152ed49d);
+            
+        
+
+        circle_marker_fb7872cd160e94dc8a66ae8df16664e8.bindPopup(popup_3ddf8a054e8f9d54ceb33770b02fb9d4)
+        ;
+
+        
+    
+    
+            circle_marker_fb7872cd160e94dc8a66ae8df16664e8.bindTooltip(
+                `<div>
+                     QUEENS BLVD/80 RD (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d16d2bb673859c43b24cce9301a23d43 = L.circleMarker(
+                [40.71184, -73.825475],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_0a1c2d1d5cee837f9fff6149bb053de1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f80492cabfe393c317a840a2d9d03041 = $(`<div id="html_f80492cabfe393c317a840a2d9d03041" style="width: 100.0%; height: 100.0%;"><b>Stop #34: QUEENS BLVD/ 83 AV</b><br>ID: 551669<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_0a1c2d1d5cee837f9fff6149bb053de1.setContent(html_f80492cabfe393c317a840a2d9d03041);
+            
+        
+
+        circle_marker_d16d2bb673859c43b24cce9301a23d43.bindPopup(popup_0a1c2d1d5cee837f9fff6149bb053de1)
+        ;
+
+        
+    
+    
+            circle_marker_d16d2bb673859c43b24cce9301a23d43.bindTooltip(
+                `<div>
+                     QUEENS BLVD/ 83 AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_96ef7b350a9f692ff9f24a65178e174f = L.circleMarker(
+                [40.708881, -73.819009],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_d687e823196472f504132fd0c1ccfd68 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a0cf5b874d832ceab8bf3a40ec6a3c9f = $(`<div id="html_a0cf5b874d832ceab8bf3a40ec6a3c9f" style="width: 100.0%; height: 100.0%;"><b>Stop #35: QUEENS BLVD/MAIN ST</b><br>ID: 505009<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_d687e823196472f504132fd0c1ccfd68.setContent(html_a0cf5b874d832ceab8bf3a40ec6a3c9f);
+            
+        
+
+        circle_marker_96ef7b350a9f692ff9f24a65178e174f.bindPopup(popup_d687e823196472f504132fd0c1ccfd68)
+        ;
+
+        
+    
+    
+            circle_marker_96ef7b350a9f692ff9f24a65178e174f.bindTooltip(
+                `<div>
+                     QUEENS BLVD/MAIN ST (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c7037b178577f472f8a700cdba06e29 = L.circleMarker(
+                [40.706155, -73.816825],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_73dea0160fd4e621f546177a20136ba0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_26deac1c7b5ac3608cb242bc49791b26 = $(`<div id="html_26deac1c7b5ac3608cb242bc49791b26" style="width: 100.0%; height: 100.0%;"><b>Stop #36: QUEENS BLVD/87 AV</b><br>ID: 505032<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_73dea0160fd4e621f546177a20136ba0.setContent(html_26deac1c7b5ac3608cb242bc49791b26);
+            
+        
+
+        circle_marker_9c7037b178577f472f8a700cdba06e29.bindPopup(popup_73dea0160fd4e621f546177a20136ba0)
+        ;
+
+        
+    
+    
+            circle_marker_9c7037b178577f472f8a700cdba06e29.bindTooltip(
+                `<div>
+                     QUEENS BLVD/87 AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab2f8b913459939a5225ff6e2b99c100 = L.circleMarker(
+                [40.702706, -73.81448],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_e0cbabad1c71b1f5b86a5c14ed90fade = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_145974f14e177ebf203c164bdb83940b = $(`<div id="html_145974f14e177ebf203c164bdb83940b" style="width: 100.0%; height: 100.0%;"><b>Stop #37: QUEENS BLVD/JAMAICA AV</b><br>ID: 551678<br>Status: Sheltered<br>Shelters within 20m: 1</div>`)[0];
+                popup_e0cbabad1c71b1f5b86a5c14ed90fade.setContent(html_145974f14e177ebf203c164bdb83940b);
+            
+        
+
+        circle_marker_ab2f8b913459939a5225ff6e2b99c100.bindPopup(popup_e0cbabad1c71b1f5b86a5c14ed90fade)
+        ;
+
+        
+    
+    
+            circle_marker_ab2f8b913459939a5225ff6e2b99c100.bindTooltip(
+                `<div>
+                     QUEENS BLVD/JAMAICA AV (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6986764b0d81959bb38d60c2f959c236 = L.circleMarker(
+                [40.702128, -73.810926],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_0dc81527f813d52ea8a32ad752026332 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4d2c9d5f3c2404d6d418829eee122deb = $(`<div id="html_4d2c9d5f3c2404d6d418829eee122deb" style="width: 100.0%; height: 100.0%;"><b>Stop #38: JAMAICA AV/144 PL</b><br>ID: 504196<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_0dc81527f813d52ea8a32ad752026332.setContent(html_4d2c9d5f3c2404d6d418829eee122deb);
+            
+        
+
+        circle_marker_6986764b0d81959bb38d60c2f959c236.bindPopup(popup_0dc81527f813d52ea8a32ad752026332)
+        ;
+
+        
+    
+    
+            circle_marker_6986764b0d81959bb38d60c2f959c236.bindTooltip(
+                `<div>
+                     JAMAICA AV/144 PL (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f749e8d68301cc7659d23887b0d9a0e = L.circleMarker(
+                [40.701297, -73.808002],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_c582ac986e38ebe54f7bead26c0a58da = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fa832dfb36dc1abf3dc46014324a579e = $(`<div id="html_fa832dfb36dc1abf3dc46014324a579e" style="width: 100.0%; height: 100.0%;"><b>Stop #39: SUTPHIN BLVD/91 AV</b><br>ID: 550038<br>Status: Sheltered<br>Shelters within 20m: 2</div>`)[0];
+                popup_c582ac986e38ebe54f7bead26c0a58da.setContent(html_fa832dfb36dc1abf3dc46014324a579e);
+            
+        
+
+        circle_marker_8f749e8d68301cc7659d23887b0d9a0e.bindPopup(popup_c582ac986e38ebe54f7bead26c0a58da)
+        ;
+
+        
+    
+    
+            circle_marker_8f749e8d68301cc7659d23887b0d9a0e.bindTooltip(
+                `<div>
+                     SUTPHIN BLVD/91 AV (Sheltered)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_21a92715a9516f35dc087b3cec76608f = L.circleMarker(
+                [40.697351, -73.805865],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_234394cf4b7187c2157f97f590872247 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_33d776f75394047273e02f690b108aab = $(`<div id="html_33d776f75394047273e02f690b108aab" style="width: 100.0%; height: 100.0%;"><b>Stop #40: SUTPHIN BLVD/97 AV</b><br>ID: 550040<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_234394cf4b7187c2157f97f590872247.setContent(html_33d776f75394047273e02f690b108aab);
+            
+        
+
+        circle_marker_21a92715a9516f35dc087b3cec76608f.bindPopup(popup_234394cf4b7187c2157f97f590872247)
+        ;
+
+        
+    
+    
+            circle_marker_21a92715a9516f35dc087b3cec76608f.bindTooltip(
+                `<div>
+                     SUTPHIN BLVD/97 AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_caced5ba13c2d86d8d25f898c6ae43c9 = L.circleMarker(
+                [40.696037, -73.804348],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_310ce054143361f37b92bfbf8cabcb59 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_145c30921e79de4e7f2040ab049802a9 = $(`<div id="html_145c30921e79de4e7f2040ab049802a9" style="width: 100.0%; height: 100.0%;"><b>Stop #41: SUTPHIN BLVD/LIBERTY AV</b><br>ID: 550041<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_310ce054143361f37b92bfbf8cabcb59.setContent(html_145c30921e79de4e7f2040ab049802a9);
+            
+        
+
+        circle_marker_caced5ba13c2d86d8d25f898c6ae43c9.bindPopup(popup_310ce054143361f37b92bfbf8cabcb59)
+        ;
+
+        
+    
+    
+            circle_marker_caced5ba13c2d86d8d25f898c6ae43c9.bindTooltip(
+                `<div>
+                     SUTPHIN BLVD/LIBERTY AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e3a08b7a1f2a2b2f0e77c785f34e6b4 = L.circleMarker(
+                [40.694459, -73.802052],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_40973960eebc6e5aefbdc75a9b7c30b1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6afa8d1f121461bafd897c7f1994583d = $(`<div id="html_6afa8d1f121461bafd897c7f1994583d" style="width: 100.0%; height: 100.0%;"><b>Stop #42: SUTPHIN BLVD/TUSKEGEE AIRMEN WAY</b><br>ID: 550042<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_40973960eebc6e5aefbdc75a9b7c30b1.setContent(html_6afa8d1f121461bafd897c7f1994583d);
+            
+        
+
+        circle_marker_6e3a08b7a1f2a2b2f0e77c785f34e6b4.bindPopup(popup_40973960eebc6e5aefbdc75a9b7c30b1)
+        ;
+
+        
+    
+    
+            circle_marker_6e3a08b7a1f2a2b2f0e77c785f34e6b4.bindTooltip(
+                `<div>
+                     SUTPHIN BLVD/TUSKEGEE AIRMEN WAY (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_28e9f01c88e32a4eb13415eed9c93eee = L.circleMarker(
+                [40.692957, -73.799],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_709ad0def8bb8eb286565c71169a84e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9b09d9249dd263d08e97a1c095e7ffe3 = $(`<div id="html_9b09d9249dd263d08e97a1c095e7ffe3" style="width: 100.0%; height: 100.0%;"><b>Stop #43: 108 AV/SUTPHIN BLVD</b><br>ID: 551684<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_709ad0def8bb8eb286565c71169a84e5.setContent(html_9b09d9249dd263d08e97a1c095e7ffe3);
+            
+        
+
+        circle_marker_28e9f01c88e32a4eb13415eed9c93eee.bindPopup(popup_709ad0def8bb8eb286565c71169a84e5)
+        ;
+
+        
+    
+    
+            circle_marker_28e9f01c88e32a4eb13415eed9c93eee.bindTooltip(
+                `<div>
+                     108 AV/SUTPHIN BLVD (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f72fb16fc574d1266542891d8d188b8e = L.circleMarker(
+                [40.693356, -73.794554],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1a18ec313d75348ce652688100340c31);
+        
+    
+        var popup_f35c6fbce0978ba8ecc95411e8a00169 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7c5b42f5eaa763aa5dc69bf7e926cd77 = $(`<div id="html_7c5b42f5eaa763aa5dc69bf7e926cd77" style="width: 100.0%; height: 100.0%;"><b>Stop #44: 157 ST/109 AV</b><br>ID: 551687<br>Status: No Shelter<br>Shelters within 20m: 0</div>`)[0];
+                popup_f35c6fbce0978ba8ecc95411e8a00169.setContent(html_7c5b42f5eaa763aa5dc69bf7e926cd77);
+            
+        
+
+        circle_marker_f72fb16fc574d1266542891d8d188b8e.bindPopup(popup_f35c6fbce0978ba8ecc95411e8a00169)
+        ;
+
+        
+    
+    
+            circle_marker_f72fb16fc574d1266542891d8d188b8e.bindTooltip(
+                `<div>
+                     157 ST/109 AV (No Shelter)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_1a18ec313d75348ce652688100340c31.addTo(map_dd070344f289e3b46f6f7d51137508ec);
+        
+    
+            var layer_control_43f269d756ec9f563816e9e27433723d_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_9d6f0000ac1191ae1ecb021774a377e9,
+                },
+                overlays :  {
+                    "Physical Shelters (100m Corridor)" : feature_group_04c82980da66cb7acbd1230037c9fa91,
+                    "Bus Stops (Green=Covered, Red=Uncovered)" : feature_group_1a18ec313d75348ce652688100340c31,
+                },
+            };
+            let layer_control_43f269d756ec9f563816e9e27433723d = L.control.layers(
+                layer_control_43f269d756ec9f563816e9e27433723d_layers.base_layers,
+                layer_control_43f269d756ec9f563816e9e27433723d_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_dd070344f289e3b46f6f7d51137508ec);
+
+        
+</script>
+</html>

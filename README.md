@@ -17,7 +17,7 @@ El modelo necesita saber qué rutas salen de cada cochera y cuánto mide cada ru
 
 3. **Cruce.** Los nombres de ruta no coinciden entre fuentes (`Bx12 SBS`, `BX12-SBS`, `BX12SBS`…), así que ambos lados se normalizan con `normalize_route_name` (sin espacios ni guiones, en mayúsculas). El modelo solo trabaja con las rutas que existen en las dos fuentes.
 
-Los feeds GTFS se descargan de la [web de desarrolladores de la MTA](https://new.mta.info/developers) y deben dejarse en la raíz del proyecto. No se incluyen en el repositorio.
+Los feeds GTFS se descargan de la [portal de datos abiertos de Nueva York](https://data.ny.gov/Transportation/MTA-General-Transit-Feed-Specification-GTFS-Static/fgm6-ccue/about_data) y deben dejarse en la raíz del proyecto. No se incluyen en el repositorio.
 
 ## Modelo
 
@@ -27,7 +27,31 @@ Los feeds GTFS se descargan de la [web de desarrolladores de la MTA](https://new
 - **Objetivo:** minimizar el coste de remodelación más el coste de mover rutas a una cochera distinta de la suya (proporcional a la distancia entre cocheras).
 - **Restricciones:** capacidad de cada cochera, cada ruta asignada como mucho una vez y un objetivo mínimo de kilómetros electrificados (la longitud de la ruta se usa como aproximación de sus emisiones).
 
-`map_results.py` resuelve el modelo y dibuja el resultado en un mapa de Folium. En `mapas/` e `img/` están los mapas para objetivos del 25 %, 30 % y 35 %.
+`map_results.py` resuelve el modelo y dibuja el resultado en un mapa de Folium.
+
+## Resultados
+
+Con 26 cocheras y 189 rutas, el modelo se resolvió para tres objetivos de electrificación (porcentaje de la distancia total de la red):
+
+| | 25 % | 30 % | 35 % |
+|---|---|---|---|
+| Distancia objetivo (m) | 1.700.000 | 2.000.000 | 2.400.000 |
+| Cocheras remodeladas | 2 | 2 | 3 |
+| Rutas electrificadas | 35 | 41 | 52 |
+| Rutas reasignadas | 15 | 21 | 23 |
+| Coste total mínimo | 6.167.776 $ | 7.269.885 $ | 9.117.796 $ |
+
+Hasta el 30 % sale más barato llenar dos cocheras y reasignarles rutas que remodelar una tercera. Al 35 % la capacidad ya no da para más y entra una tercera cochera, lo que dispara el coste.
+
+Mapas interactivos (pulsa en la imagen):
+
+| 25 % | 30 % | 35 % |
+|---|---|---|
+| [![25 %](img/electrified_network_map_25.png)](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/electrified_network_map_25.html) | [![30 %](img/electrified_network_map_30.png)](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/electrified_network_map_30.html) | [![35 %](img/electrified_network_map_35.png)](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/electrified_network_map_35.html) |
+
+Las rutas en color están electrificadas, y las discontinuas son las que cambian de cochera.
+
+Mapas de la exploración de datos: [red completa](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/map_multiple_routes.html) · [trazado de una ruta](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/map_route_alignment.html) · [cobertura de marquesinas](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/map_shelter_coverage.html)
 
 ## Uso
 

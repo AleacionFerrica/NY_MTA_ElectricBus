@@ -13,5 +13,3 @@ gtfs_*.zip
 gtfs_busco/
 Bus_Stop_Shelters_*.geojson
 
-# Salida local de map_results.py
-electrified_network_map.html

@@ -3,6 +3,7 @@ import geopandas as gpd
 import pulp
 import math
 import folium
+import sys
 
 def normalize_route_name(name):
     if pd.isna(name):
@@ -73,10 +74,11 @@ def main():
 
     E = route_emissions
     total_distance = sum(E.values())
-    raw_m_env = 0.25 * total_distance # 25% target for visualization
+    TARGET = int(sys.argv[1]) if len(sys.argv) > 1 else 25  # % de la red a electrificar
+    raw_m_env = TARGET / 100 * total_distance
     M_env = round(raw_m_env, -5)
 
-    print("Solving MILP model (25% target)...")
+    print(f"Solving MILP model ({TARGET}% target)...")
     model = pulp.LpProblem("Bus_Depot_Electrification", pulp.LpMinimize)
     y = pulp.LpVariable.dicts("y", I, cat='Binary')
     x = pulp.LpVariable.dicts("x", (I, J), cat='Binary')
@@ -97,7 +99,9 @@ def main():
     electrified_route_names = [j for i, j in electrified_routes]
 
     print("Generating Folium Map...")
-    m = folium.Map(location=[40.730610, -73.935242], zoom_start=11, tiles='cartodbpositron')
+    m = folium.Map(location=[40.730610, -73.935242], zoom_start=11, 
+                   tiles='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+                   attr='Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors')
 
     # Color palette for depots
     colors = ['#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231', '#911eb4', '#46f0f0', '#f032e6']
@@ -172,7 +176,7 @@ def main():
                 locations = [(lat, lon) for lon, lat in line.coords]
                 folium.PolyLine(locations, color=color, weight=weight, opacity=opacity, popup=popup_text, dash_array=dash_array).add_to(m)
 
-    output_file = 'electrified_network_map.html'
+    output_file = f'mapas/electrified_network_map_{TARGET}.html'
     m.save(output_file)
     print(f"Map successfully saved to {output_file}")
 

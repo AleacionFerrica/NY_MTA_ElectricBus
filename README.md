@@ -43,15 +43,29 @@ Con 26 cocheras y 189 rutas, el modelo se resolvió para tres objetivos de elect
 
 Hasta el 30 % sale más barato llenar dos cocheras y reasignarles rutas que remodelar una tercera. Al 35 % la capacidad ya no da para más y entra una tercera cochera, lo que dispara el coste.
 
-Mapas interactivos (pulsa en la imagen):
+En los mapas, las rutas en color están electrificadas y las discontinuas son las que cambian de cochera. Pulsa en cada imagen para abrir el mapa interactivo.
 
-| 25 % | 30 % | 35 % |
-|---|---|---|
-| [![25 %](img/electrified_network_map_25.png)](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/electrified_network_map_25.html) | [![30 %](img/electrified_network_map_30.png)](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/electrified_network_map_30.html) | [![35 %](img/electrified_network_map_35.png)](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/electrified_network_map_35.html) |
+### Escenario 25 %
 
-Las rutas en color están electrificadas, y las discontinuas son las que cambian de cochera.
+[![Escenario 25 %](img/electrified_network_map_25.png)](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/electrified_network_map_25.html)
 
-Mapas de la exploración de datos: [red completa](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/map_multiple_routes.html) · [trazado de una ruta](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/map_route_alignment.html) · [cobertura de marquesinas](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/map_shelter_coverage.html)
+Se remodelan **Fresh Pond** y **Jamaica**, ambas al límite de su capacidad (17 y 18 rutas). Las 15 rutas reasignadas vienen sobre todo de Grand Avenue y East New York (hacia Fresh Pond) y de Queens Village (hacia Jamaica).
+
+### Escenario 30 %
+
+[![Escenario 30 %](img/electrified_network_map_30.png)](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/electrified_network_map_30.html)
+
+La solución cambia por completo: se remodelan **Manhattanville** (17 rutas) y **Queens Village** (24). Manhattanville recoge rutas de Manhattan y del Bronx (Mother Clara Hale, Tuskegee Airmen, Kingsbridge…) y Queens Village absorbe rutas de Jamaica y Casey Stengel. Se reasignan 21 rutas.
+
+### Escenario 35 %
+
+[![Escenario 35 %](img/electrified_network_map_35.png)](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/electrified_network_map_35.html)
+
+Ya no basta con dos cocheras: se remodelan **Fresh Pond**, **Manhattanville** y **Jamaica**, todas llenas. Es básicamente la unión de las soluciones anteriores, con 23 rutas reasignadas y un salto de coste de casi 2 M$.
+
+### Exploración de datos
+
+Mapas de la fase de análisis: [red completa](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/map_multiple_routes.html) · [trazado de una ruta](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/map_route_alignment.html) · [cobertura de marquesinas](https://aleacionferrica.github.io/NY_MTA_ElectricBus/mapas/map_shelter_coverage.html)
 
 ## Uso
 
@@ -59,8 +73,8 @@ Mapas de la exploración de datos: [red completa](https://aleacionferrica.github
 pip install -r requirements.txt
 python scrape_mta_depots.py   # cocheras  -> mta_bus_depots.csv
 python process_gtfs.py        # GTFS      -> routes_geometry.geojson
-python MILP_bus.py            # resuelve el modelo
-python map_results.py         # genera electrified_network_map.html
+python MILP_bus.py 30         # resuelve el modelo con un objetivo del 30 %
+python map_results.py 30      # genera mapas/electrified_network_map_30.html
 ```
 
 

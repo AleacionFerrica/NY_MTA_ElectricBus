@@ -2,6 +2,7 @@ import pandas as pd
 import geopandas as gpd
 import pulp
 import math
+import sys
 
 def normalize_route_name(name):
     if pd.isna(name):
@@ -91,7 +92,7 @@ def main():
     
     # M_env: Meta de sostenibilidad. Redondeada para ser un objetivo más elegante.
     total_distance = sum(E.values())
-    TARGET = 0.35
+    TARGET = int(sys.argv[1]) / 100 if len(sys.argv) > 1 else 0.35
     raw_m_env = TARGET * total_distance
     # Redondeamos al múltiplo de 100,000 metros más cercano
     M_env = round(raw_m_env, -5)

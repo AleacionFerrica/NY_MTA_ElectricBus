@@ -1,8 +1,6 @@
 # Electrificación de la red de autobuses de Nueva York
 
-Proyecto final de la asignatura de Supply Chain Optimization. La idea es decidir qué cocheras de la MTA conviene remodelar para operar autobuses eléctricos, planteándolo como un problema de localización de almacenes con capacidad (CWLP) y resolviéndolo con programación lineal entera mixta.
-
-Gran parte del trabajo está en conseguir y cruzar los datos, así que el README se centra en eso.
+Proyecto final de la asignatura de Supply Chain Optimization. La idea es decidir qué estaciones de la MTA conviene remodelar para operar autobuses eléctricos, planteándolo como un problema de localización de almacenes con capacidad (CWLP) y resolviéndolo con programación lineal entera mixta.
 
 ## Integración de datos
 
@@ -41,7 +39,6 @@ python MILP_bus.py            # resuelve el modelo
 python map_results.py         # genera electrified_network_map.html
 ```
 
-Los CSV y el GeoJSON ya generados están incluidos, así que se puede ir directamente a los dos últimos pasos.
 
 ## Estructura
 
